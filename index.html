@@ -444,7 +444,7 @@ body.hc select{cursor:pointer!important}
 :root[data-theme=light] .lvact .btn{color:#fff}
 @media (max-width:760px){.lvgrid{grid-template-columns:1fr}}
 /* ===== GIÁ MAP SINH TỒN ⚡ · ĐĂNG MAP (ADMIN) ===== */
-.admonly[hidden]{display:none!important}
+.admonly[hidden]{display:none!important}.mapbar .vsyncbtn{font-size:.85rem;padding:.4rem .85rem}
 .mpr{font:700 .78rem var(--head);padding:.12rem .55rem;border-radius:6px;background:rgba(255,178,62,.16);color:#ffb23e;border:1px solid rgba(255,178,62,.45);white-space:nowrap}
 .mpr.own{background:rgba(62,224,138,.14);color:#3ee08a;border-color:rgba(62,224,138,.45)}
 .ma .mbuy{background:linear-gradient(135deg,#ffb23e,var(--p))}
@@ -1330,7 +1330,7 @@ function shortU(u){return u.replace(/^https?:\/\/(www\.)?/,"")}
 function chips(k,a){return'<div class="fg" data-k="'+k+'"><button type="button" class="fc on" data-v="all">Tất cả</button>'+a.map(function(v){return'<button type="button" class="fc" data-v="'+v+'">'+v+'</button>'}).join("")+'</div>'}
 window.initGallery=function(box,maps){
  if(box.dataset.ok)return;box.dataset.ok=1;var st={q:"",pl:"all",df:"all",sz:"all",so:"def"};
- box.innerHTML='<div class="mapbar"><div class="mtot"><b class="mc">0</b><span>map có ảnh + link tải</span></div><input class="mq" type="search" placeholder="Tìm tên map..." aria-label="Tìm map">'+
+ box.innerHTML='<div class="mapbar"><div class="mtot"><b class="mc">0</b><span>map có ảnh + link tải</span></div><input class="mq" type="search" placeholder="Tìm tên map..." aria-label="Tìm map">'+(maps===MAPS?'<button type="button" class="btn admonly vsyncbtn" data-vsync'+(window.isLiveAdmin&&window.isLiveAdmin()?"":" hidden")+' title="Chỉ Admin thấy">🔄 Đồng bộ map cộng đồng</button>':"")+
   '<div class="fl"><small>Số người</small>'+chips("pl",["2-3","4-5","6","8"])+'</div>'+
   '<div class="fl"><small>Độ khó</small>'+chips("df",["Dễ","Trung Bình","Khó","Cực Khó","Siêu Cấp"])+'</div>'+
   '<div class="fl"><small>Cỡ map</small>'+chips("sz",["Nhỏ","Vừa","Rộng"])+'</div>'+
