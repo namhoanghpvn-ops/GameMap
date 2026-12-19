@@ -693,13 +693,35 @@ body.gmscr .bxh{display:flex}
 @media(max-width:640px){.vadd{grid-template-columns:1fr}.vx{right:0;top:-42px}}
 :root[data-theme=light] .vadd .btn{color:#fff}
 </style>
+<style>
+/* ===== TOOLS (CHỈ ADMIN) ===== */
+#tools [hidden],#tnav[hidden]{display:none!important}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:14px 0}
+.tl button{font:700 .95rem var(--body);color:var(--text);background:rgba(20,16,42,.82);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s}
+.tl button:hover{transform:translateY(-2px);border-color:var(--v)}
+.tl button.on{border-color:var(--c);background:rgba(139,92,255,.22)}
+.tp{border:1px solid var(--line);background:rgba(20,16,42,.82);border-radius:16px;padding:16px;display:grid;gap:12px}
+.tp h3{margin:0;font:700 1.05rem var(--head);color:var(--c)}
+.tp label{display:block;font-size:.95rem;color:var(--mute)}
+.tp label output{color:var(--c);float:right}
+.tp input[type=range]{width:100%;padding:0}
+.tp select{font:600 1rem var(--body);background:#0d0a20;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.5rem .6rem}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tw{overflow:auto;text-align:center;background:#000;border-radius:10px;min-height:40px}
+.tw canvas,.tw video,.tp>video{max-width:100%;max-height:420px}
+.tr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tm{color:var(--mute);min-height:1.4em;margin:0}.tm.er{color:var(--p)}
+.mi{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px}
+.mi input[type=number]{width:84px}
+.tn2{font-size:.85rem;color:var(--mute);margin:0}
+</style>
 </head>
 <body>
 <div class="curtain in boot" id="curtain" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><div class="cl"><b id="cln">NAM HOÀNG</b><span class="bar"><em></em></span></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div>
-<nav class="topnav" id="topnav" aria-label="Menu chính"><div class="tn"><a class="brand" id="brand" href="#top">NAM HOÀNG</a><button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nl">☰</button><ul id="nl"><li class="sli"><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gs" type="search" placeholder="Tìm kiếm… ( / )" autocomplete="off" aria-label="Tìm kiếm nội dung trang"><div class="sres" id="sres" role="listbox"></div></div></li><li><a class="nl" href="#top">Trang chủ</a></li><li><a class="nl" href="#me">Liên hệ</a></li><li><a class="nl" href="#community">Cộng đồng</a></li><li><a class="nl" href="#games">Game</a></li><li><a class="nl" href="#live">Live</a></li><li><a class="nl" href="#donate">Hỗ trợ</a></li><li><button class="themebtn" id="theme" type="button" aria-label="Chuyển giao diện sáng hoặc tối" title="Sáng / Tối"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></g></svg></button></li></ul></div></nav>
+<nav class="topnav" id="topnav" aria-label="Menu chính"><div class="tn"><a class="brand" id="brand" href="#top">NAM HOÀNG</a><button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nl">☰</button><ul id="nl"><li class="sli"><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gs" type="search" placeholder="Tìm kiếm… ( / )" autocomplete="off" aria-label="Tìm kiếm nội dung trang"><div class="sres" id="sres" role="listbox"></div></div></li><li><a class="nl" href="#top">Trang chủ</a></li><li><a class="nl" href="#me">Liên hệ</a></li><li><a class="nl" href="#community">Cộng đồng</a></li><li><a class="nl" href="#games">Game</a></li><li><a class="nl" href="#live">Live</a></li><li id="tnav" hidden><a class="nl" href="#tools">🛠 Tools</a></li><li><a class="nl" href="#donate">Hỗ trợ</a></li><li><button class="themebtn" id="theme" type="button" aria-label="Chuyển giao diện sáng hoặc tối" title="Sáng / Tối"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></g></svg></button></li></ul></div></nav>
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
 <!-- ============ BANNER GIỜ + NHẠC ============ -->
 <header class="hero" id="top"><div class="wrap">
@@ -773,6 +795,14 @@ body.gmscr .bxh{display:flex}
     </div>
     <div class="lvgrid" id="lvgrid"></div>
     <p class="lvnote">TikTok không cho nhúng phòng live vào web khác, nên bấm «Xem live» sẽ mở TikTok. Live tự ẩn sau <span id="lvttl"></span> giờ kể từ lúc đăng, hoặc khi Admin kết thúc.</p>
+  </section>
+  <!-- ============ TOOLS (CHỈ ADMIN) ============ -->
+  <section class="sec" id="tools" data-n="AD" hidden>
+    <span class="tag">// Chỉ Admin</span>
+    <h2>🛠 Hộp công cụ</h2>
+    <p style="color:var(--mute);margin:0">Ảnh · video · nhạc · tải về. Hầu hết chạy ngay trên trình duyệt, file không bị gửi đi đâu.</p>
+    <div class="tl" id="tl"></div>
+    <div id="tpn"></div>
   </section>
   <!-- ============ DONATE ============ -->
   <section class="sec rv" id="donate" data-n="05">
@@ -2110,6 +2140,152 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest)retur
  if(b=t.closest(".vf")){P.querySelectorAll(".vf").forEach(function(x){x.classList.toggle("on",x===b)});st.src=b.dataset.v;draw()}});
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&P&&e.target&&e.target.closest&&e.target.closest(".vadd")&&e.target.tagName==="INPUT"){e.preventDefault();add()}});
 document.addEventListener("accchange",function(){if(P&&P.isConnected)draw()});
+})();
+</script>
+<script>
+/* ===== TOOLS: chỉ hiện khi đăng nhập Admin (dùng window.isLiveAdmin + sự kiện accchange có sẵn) ===== */
+(function(){
+var S=document.getElementById("tools"),NL=document.getElementById("tnav");
+function sync(){var a=!!(window.isLiveAdmin&&window.isLiveAdmin());S.hidden=!a;NL.hidden=!a}
+document.addEventListener("accchange",sync);sync();[1200,3000,7000].forEach(function(t){setTimeout(sync,t)});
+var $=function(s){return S.querySelector(s)};
+function dl(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},5000)}
+function say(id,t,er){var e=$("#"+id);e.textContent=t;e.className="tm"+(er?" er":"")}
+function bn(n){return n.replace(/\.[^.]+$/,"")}
+function sleep(t){return new Promise(function(r){setTimeout(r,t)})}
+function loadImg(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){no(new Error("Không đọc được ảnh"))};i.src=URL.createObjectURL(f)})}
+function cvBlob(c,t,q){return new Promise(function(r){c.toBlob(r,t,q)})}
+function sl(p,id,lb,v,mn,mx){return'<label>'+lb+'<output id="'+p+id+'o">'+v+'</output><input type="range" id="'+p+id+'" value="'+v+'" min="'+mn+'" max="'+mx+'"></label>'}
+function sel(id,o){return'<select id="'+id+'">'+o.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select>'}
+function bmp(c){var w=c.width,h=c.height,d=c.getContext("2d").getImageData(0,0,w,h).data,b=new ArrayBuffer(54+w*h*4),v=new DataView(b);v.setUint16(0,0x4d42,true);v.setUint32(2,b.byteLength,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,-h,true);v.setUint16(26,1,true);v.setUint16(28,32,true);v.setUint32(34,w*h*4,true);var o=54;for(var i=0;i<d.length;i+=4){v.setUint8(o++,d[i+2]);v.setUint8(o++,d[i+1]);v.setUint8(o++,d[i]);v.setUint8(o++,d[i+3])}return new Blob([b],{type:"image/bmp"})}
+function getFile(u,n){return fetch(u).then(function(r){return r.blob()}).then(function(b){dl(b,n)}).catch(function(){window.open(u,"_blank")})}
+
+var TL=[["edit","🎨","Chỉnh sửa ảnh"],["conv","🔄","Đổi định dạng / nén ảnh"],["ext","📝","Đổi đuôi file"],["crop","✂️","Cắt ảnh"],["vcut","🎬","Cắt video"],["acut","🎵","Cắt nhạc / tách âm"],["merge","🎞","Ghép video"],["tt","📱","TikTok không logo"],["qr","▦","Tạo mã QR"],["rec","🖥","Ghi màn hình"]];
+var P={};
+P.edit='<h3>Chỉnh sửa ảnh</h3><input type="file" id="ei" accept="image/*"><div class="tw"><canvas id="ec"></canvas></div><div class="tg">'+sl("e_","br","Độ sáng",100,0,200)+sl("e_","ct","Tương phản",100,0,200)+sl("e_","sa","Bão hòa",100,0,300)+sl("e_","hu","Đổi tông màu",0,0,360)+sl("e_","bl","Làm mờ",0,0,20)+sl("e_","gr","Đen trắng",0,0,100)+sl("e_","se","Nâu cổ điển",0,0,100)+'</div><div class="tr"><button class="btn ghost" data-a="rl">⟲ Xoay trái</button><button class="btn ghost" data-a="rr">⟳ Xoay phải</button><button class="btn ghost" data-a="fh">⇋ Lật ngang</button><button class="btn ghost" data-a="fv">⇅ Lật dọc</button><button class="btn ghost" data-a="rs">↺ Đặt lại</button>'+sel("ef",[["png","PNG"],["jpeg","JPG"],["webp","WebP"]])+'<button class="btn" data-a="sv">⬇ Tải ảnh</button></div><p class="tm" id="em"></p><p class="tn2">Bộ lọc dùng canvas filter: Chrome/Edge/Firefox chạy tốt, Safari cũ có thể không áp dụng bộ lọc.</p>';
+P.conv='<h3>Đổi định dạng / nén / đổi cỡ ảnh</h3><input type="file" id="ci" accept="image/*" multiple><div class="tg"><label>Định dạng đích<br>'+sel("cf",[["png","PNG"],["jpeg","JPG"],["webp","WebP"],["bmp","BMP"]])+'</label>'+sl("c_","q","Chất lượng (JPG/WebP)",90,10,100)+'<label>Chiều rộng tối đa (px, bỏ trống = giữ nguyên)<input type="number" id="cw" min="16" placeholder="vd 1280"></label></div><div class="tr"><button class="btn" data-a="go">🔄 Chuyển đổi &amp; tải về</button></div><p class="tm" id="cm"></p>';
+P.ext='<h3>Đổi đuôi file (mọi loại)</h3><input type="file" id="xi" multiple><label>Đuôi mới (không cần dấu chấm)<input type="text" id="xe" placeholder="vd mp4, jpg, txt"></label><div class="tr"><button class="btn" data-a="go">📝 Đổi đuôi &amp; tải về</button></div><p class="tm" id="xm"></p><p class="tn2">Lưu ý: chỉ đổi phần tên đuôi, KHÔNG chuyển đổi nội dung. Muốn chuyển thật ảnh dùng mục «Đổi định dạng ảnh», muốn lấy âm thanh dùng «Cắt nhạc / tách âm».</p>';
+P.crop='<h3>Cắt ảnh</h3><input type="file" id="ki" accept="image/*"><div class="tw"><canvas id="kc"></canvas></div><div class="tg">'+sl("k_","x","Vị trí trái (%)",0,0,99)+sl("k_","y","Vị trí trên (%)",0,0,99)+sl("k_","w","Rộng (%)",100,1,100)+sl("k_","h","Cao (%)",100,1,100)+'<label>Tỉ lệ<br>'+sel("kr",[["0","Tự do"],["1","1:1"],["1.7778","16:9"],["0.5625","9:16"],["1.3333","4:3"],["0.75","3:4"]])+'</label></div><div class="tr">'+sel("kf",[["png","PNG"],["jpeg","JPG"],["webp","WebP"]])+'<button class="btn" data-a="sv">⬇ Tải ảnh đã cắt</button></div><p class="tm" id="km"></p>';
+P.vcut='<h3>Cắt video</h3><input type="file" id="vi" accept="video/*"><video id="vv" controls playsinline></video><div class="tg"><label>Bắt đầu (giây)<input type="number" id="vs" min="0" step="0.1" value="0"></label><label>Kết thúc (giây)<input type="number" id="ve" min="0" step="0.1" value="0"></label></div><div class="tr"><button class="btn ghost" data-a="ss">⏱ Đặt bắt đầu = vị trí hiện tại</button><button class="btn ghost" data-a="se">⏱ Đặt kết thúc = vị trí hiện tại</button><button class="btn" data-a="go">✂️ Cắt &amp; tải về</button></div><p class="tm" id="vm"></p><p class="tn2">Cắt bằng cách phát lại đoạn đã chọn và ghi lại, nên mất đúng bằng độ dài đoạn cắt. Giữ tab này mở trong lúc cắt. Kết quả MP4 (Chrome mới) hoặc WebM.</p>';
+P.acut='<h3>Cắt nhạc / tách âm thanh từ video</h3><input type="file" id="ai" accept="audio/*,video/*"><div class="tg"><label>Bắt đầu (giây)<input type="number" id="as" min="0" step="0.1" value="0"></label><label>Kết thúc (giây)<input type="number" id="ae" min="0" step="0.1" value="0"></label><label>Xuất ra<br>'+sel("af",[["mp3","MP3"],["wav","WAV"]])+'</label>'+sl("a_","k","Bitrate MP3 (kbps)",192,64,320)+'</div><div class="tr"><button class="btn ghost" data-a="pv">▶ Nghe thử</button><button class="btn ghost" data-a="st">■ Dừng</button><button class="btn" data-a="go">✂️ Cắt &amp; tải về</button></div><p class="tm" id="am"></p><p class="tn2">Chọn file video để tách riêng phần âm thanh. MP3 dùng thư viện lamejs tải từ cdnjs.</p>';
+P.merge='<h3>Ghép video chuyên nghiệp</h3><input type="file" id="mi" accept="video/*,image/*" multiple><div id="ml" style="display:grid;gap:8px"></div><div class="tg"><label>Khung hình<br>'+sel("mz",[["1280x720","1280×720 (ngang HD)"],["1920x1080","1920×1080 (ngang Full HD)"],["1080x1920","1080×1920 (dọc TikTok/Reels)"],["1080x1080","1080×1080 (vuông)"]])+'</label><label>Chuyển cảnh<br>'+sel("mt",[["0","Không"],["fade","Mờ dần qua đen"],["zoom","Mờ + phóng nhẹ"]])+'</label>'+sl("m_","d","Thời lượng chuyển cảnh (giây ×10)",6,2,20)+'<label>Nhạc nền (tùy chọn)<input type="file" id="mb" accept="audio/*"></label>'+sl("m_","v","Âm lượng nhạc nền (%)",40,0,100)+'</div><div class="tr"><button class="btn" data-a="go">🎞 Ghép &amp; tải về</button></div><p class="tm" id="mm"></p><p class="tn2">Ghép bằng cách phát lần lượt rồi ghi lại (thời gian xuất = tổng độ dài). Giữ tab mở, không chuyển sang ứng dụng khác khi đang xuất.</p>';
+P.tt='<h3>Tải video TikTok không logo</h3><label>Dán link TikTok<input type="text" id="tu" placeholder="https://www.tiktok.com/@.../video/... hoặc vt.tiktok.com/..."></label><div class="tr"><button class="btn" data-a="go">🔎 Lấy video</button></div><p class="tm" id="tm"></p><div id="to"></div><p class="tn2">Dùng API công khai của tikwm.com nên có thể thay đổi/ngừng hoạt động và bị giới hạn lượt. Chỉ tải nội dung bạn có quyền sử dụng.</p>';
+P.qr='<h3>Tạo mã QR</h3><div class="tg"><label>Loại nội dung<br>'+sel("qm",[["t","Văn bản / Link"],["w","Wi-Fi"]])+'</label><label>Độ sửa lỗi<br>'+sel("qe",[["L","Thấp (nhiều chữ)"],["M","Vừa"],["Q","Cao"],["H","Rất cao (chèn logo)"]])+'</label><label>Kích thước ảnh<br>'+sel("qz",[["256","256 px"],["512","512 px"],["1024","1024 px"]])+'</label><label>Màu mã <input type="color" id="qf" value="#000000" style="width:100%;height:38px;padding:2px"></label><label>Màu nền <input type="color" id="qb" value="#ffffff" style="width:100%;height:38px;padding:2px"></label></div><label id="qtx">Nội dung / link<input type="text" id="qt" placeholder="https://... hoặc bất kỳ văn bản nào"></label><div class="tg" id="qwf" hidden><label>Tên Wi-Fi (SSID)<input type="text" id="qs"></label><label>Mật khẩu<input type="text" id="qp"></label><label>Bảo mật<br>'+sel("qw",[["WPA","WPA/WPA2/WPA3"],["WEP","WEP"],["nopass","Không mật khẩu"]])+'</label></div><div class="tw" style="padding:10px"><canvas id="qc" width="256" height="256"></canvas></div><div class="tr"><button class="btn" data-a="mk">▦ Tạo mã</button><button class="btn ghost" data-a="sv">⬇ Tải PNG</button></div><p class="tm" id="qg"></p>';
+P.rec='<h3>Ghi màn hình</h3><label><input type="checkbox" id="ra" checked style="width:auto"> Ghi kèm âm thanh (tab/hệ thống, tùy trình duyệt)</label><div class="tr"><button class="btn" data-a="go">⏺ Bắt đầu ghi</button><button class="btn ghost" data-a="st">⏹ Dừng &amp; tải về</button></div><p class="tm" id="rm"></p>';
+
+var tl=document.getElementById("tl"),tpn=document.getElementById("tpn");
+tl.innerHTML=TL.map(function(t){return'<button type="button" data-t="'+t[0]+'">'+t[1]+" "+t[2]+"</button>"}).join("");
+tpn.innerHTML=TL.map(function(t){return'<div class="tp" id="p_'+t[0]+'" hidden>'+P[t[0]]+"</div>"}).join("");
+function open(k){tl.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===k)});tpn.querySelectorAll(".tp").forEach(function(p){p.hidden=p.id!=="p_"+k})}
+tl.onclick=function(e){var b=e.target.closest("button");if(b)open(b.dataset.t)};open("edit");
+S.addEventListener("input",function(e){var o=document.getElementById(e.target.id+"o");if(o&&e.target.type==="range")o.textContent=e.target.value});
+function act(k,fn){$("#p_"+k).addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(b)fn(b.dataset.a)})}
+function ok(f){return f&&f.length}
+
+/* 1. CHỈNH SỬA ẢNH */
+var eIm,eS={r:0,fx:1,fy:1};
+function eRend(){if(!eIm)return;var c=$("#ec"),q=c.getContext("2d"),v=function(k){return $("#e_"+k).value},sw=eS.r%2?eIm.height:eIm.width,sh=eS.r%2?eIm.width:eIm.height;c.width=sw;c.height=sh;q.filter="brightness("+v("br")+"%) contrast("+v("ct")+"%) saturate("+v("sa")+"%) hue-rotate("+v("hu")+"deg) blur("+v("bl")+"px) grayscale("+v("gr")+"%) sepia("+v("se")+"%)";q.translate(sw/2,sh/2);q.rotate(eS.r*Math.PI/2);q.scale(eS.fx,eS.fy);q.drawImage(eIm,-eIm.width/2,-eIm.height/2)}
+$("#ei").onchange=function(){var f=this.files[0];if(!f)return;loadImg(f).then(function(i){eIm=i;eIm.nm=f.name;eRend()}).catch(function(x){say("em",x.message,1)})};
+$("#p_edit").addEventListener("input",function(e){if(e.target.type==="range")eRend()});
+act("edit",function(a){if(!eIm){say("em","Hãy chọn ảnh trước",1);return}
+if(a==="rl")eS.r=(eS.r+3)%4;if(a==="rr")eS.r=(eS.r+1)%4;if(a==="fh")eS.fx*=-1;if(a==="fv")eS.fy*=-1;
+if(a==="rs"){eS={r:0,fx:1,fy:1};[["br",100],["ct",100],["sa",100],["hu",0],["bl",0],["gr",0],["se",0]].forEach(function(x){$("#e_"+x[0]).value=x[1];$("#e_"+x[0]+"o").textContent=x[1]})}
+eRend();if(a==="sv"){var f=$("#ef").value;cvBlob($("#ec"),"image/"+f,.92).then(function(b){dl(b,bn(eIm.nm)+"-edit."+(f==="jpeg"?"jpg":f))})}});
+
+/* 2. ĐỔI ĐỊNH DẠNG / NÉN ẢNH */
+act("conv",async function(a){if(a!=="go")return;var fs=$("#ci").files;if(!ok(fs)){say("cm","Hãy chọn ảnh",1);return}
+var f=$("#cf").value,q=$("#c_q").value/100,mw=+$("#cw").value||0;
+for(var i=0;i<fs.length;i++){try{say("cm","Đang xử lý "+(i+1)+"/"+fs.length+"…");var im=await loadImg(fs[i]),sc=mw&&im.width>mw?mw/im.width:1,c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);var x=c.getContext("2d");if(f==="jpeg"){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);
+var b=f==="bmp"?bmp(c):await cvBlob(c,"image/"+f,q);dl(b,bn(fs[i].name)+"."+(f==="jpeg"?"jpg":f));say("cm",fs[i].name+": "+Math.round(fs[i].size/1024)+" KB → "+Math.round(b.size/1024)+" KB");await sleep(400)}catch(x){say("cm",fs[i].name+": "+x.message,1);return}}
+say("cm","Xong "+fs.length+" ảnh ✔")});
+
+/* 3. ĐỔI ĐUÔI FILE */
+act("ext",async function(a){if(a!=="go")return;var fs=$("#xi").files,e=$("#xe").value.trim().replace(/^\./,"").replace(/[^\w-]/g,"");if(!ok(fs)||!e){say("xm","Chọn file và nhập đuôi mới",1);return}
+for(var i=0;i<fs.length;i++){dl(new Blob([fs[i]],{type:fs[i].type}),bn(fs[i].name)+"."+e);await sleep(350)}say("xm","Đã đổi đuôi "+fs.length+" file thành ."+e+" ✔")});
+
+/* 4. CẮT ẢNH */
+var kIm;
+function kRend(f){if(!kIm)return;var W=kIm.width,H=kIm.height,g=function(k){return+$("#k_"+k).value},r=+$("#kr").value,w=g("w"),h=g("h");
+if(r){h=w*W/(r*H);if(h>100){h=100;w=h*r*H/W}$("#k_w").value=Math.round(w);$("#k_h").value=Math.round(h)}
+var x=Math.min(g("x"),100-w),y=Math.min(g("y"),100-h);$("#k_x").value=x;$("#k_y").value=y;["x","y","w","h"].forEach(function(k){$("#k_"+k+"o").textContent=$("#k_"+k).value});
+var c=$("#kc"),q=c.getContext("2d");c.width=W;c.height=H;q.drawImage(kIm,0,0);var rx=W*x/100,ry=H*y/100,rw=W*w/100,rh=H*h/100;q.fillStyle="rgba(0,0,0,.6)";q.fillRect(0,0,W,ry);q.fillRect(0,ry+rh,W,H-ry-rh);q.fillRect(0,ry,rx,rh);q.fillRect(rx+rw,ry,W-rx-rw,rh);q.strokeStyle="#29f0ff";q.lineWidth=Math.max(2,W/400);q.strokeRect(rx,ry,rw,rh);return[rx,ry,rw,rh]}
+$("#ki").onchange=function(){var f=this.files[0];if(!f)return;loadImg(f).then(function(i){kIm=i;kIm.nm=f.name;kRend()}).catch(function(x){say("km",x.message,1)})};
+$("#p_crop").addEventListener("input",function(){kRend()});
+act("crop",function(a){if(a!=="sv")return;if(!kIm){say("km","Hãy chọn ảnh trước",1);return}var r=kRend(),c=document.createElement("canvas");c.width=Math.round(r[2]);c.height=Math.round(r[3]);c.getContext("2d").drawImage(kIm,r[0],r[1],r[2],r[3],0,0,c.width,c.height);var f=$("#kf").value;
+cvBlob(c,"image/"+f,.92).then(function(b){dl(b,bn(kIm.nm)+"-crop."+(f==="jpeg"?"jpg":f));say("km","Đã cắt "+c.width+"×"+c.height+" ✔")})});
+
+/* ENGINE GHI VIDEO (dùng chung cho Cắt video và Ghép video) */
+function pickMime(){var l=["video/mp4;codecs=avc1.42E01E,mp4a.40.2","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];for(var i=0;i<l.length;i++)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(l[i]))return l[i];return""}
+async function render(clips,o,prog){
+ if(!window.MediaRecorder)throw new Error("Trình duyệt không hỗ trợ MediaRecorder");
+ var W=o.w,H=o.h,cv=document.createElement("canvas");cv.width=W;cv.height=H;var q=cv.getContext("2d"),AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),dst=ac.createMediaStreamDestination(),stream=cv.captureStream(30);
+ await ac.resume();dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
+ clips.forEach(function(c){if(c.kind==="v"){try{c.node=ac.createMediaElementSource(c.el);c.node.connect(dst)}catch(e){}}});
+ var bg=null;if(o.music){bg=new Audio(URL.createObjectURL(o.music));bg.loop=true;var n=ac.createMediaElementSource(bg),g=ac.createGain();g.gain.value=o.vol;n.connect(g);g.connect(dst);bg.play()}
+ var mime=pickMime(),mr=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:W>=1920||H>=1920?9e6:5e6}:{}),ch=[],fin=new Promise(function(r){mr.onstop=r});
+ mr.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};mr.start(500);
+ var total=clips.reduce(function(s,c){return s+c.e-c.s},0),done=0,T=o.T||0;
+ function draw(c,al,sc){q.globalAlpha=1;q.fillStyle="#000";q.fillRect(0,0,W,H);var sw=c.kind==="v"?c.el.videoWidth:c.el.naturalWidth,sh=c.kind==="v"?c.el.videoHeight:c.el.naturalHeight;if(!sw)return;var k=Math.min(W/sw,H/sh)*sc,dw=sw*k,dh=sh*k;q.globalAlpha=al;q.drawImage(c.el,(W-dw)/2,(H-dh)/2,dw,dh);q.globalAlpha=1}
+ for(var i=0;i<clips.length;i++){await new Promise(function(fn){var c=clips[i],v=c.kind==="v",len=c.e-c.s,t0=0,go=function(){if(go.d)return;go.d=1;t0=performance.now();if(v)c.el.play();frame()};
+  function frame(){var t=v?c.el.currentTime-c.s:(performance.now()-t0)/1000;if(t>=len||(v&&c.el.ended)){if(v)c.el.pause();done+=len;return fn()}
+   var al=1,sc=1;if(T>0){if(i>0&&t<T/2){al=Math.min(al,t/(T/2));if(o.tr==="zoom")sc=1.08-.08*(t/(T/2))}if(i<clips.length-1&&len-t<T/2)al=Math.min(al,(len-t)/(T/2))}
+   draw(c,Math.max(0,al),sc);prog&&prog(Math.min(99,Math.round((done+Math.max(0,t))/total*100)));requestAnimationFrame(frame)}
+  if(v){c.el.onseeked=go;c.el.currentTime=c.s;setTimeout(go,500)}else go()})}
+ mr.stop();if(bg)bg.pause();await fin;stream.getTracks().forEach(function(t){t.stop()});ac.close();
+ return{blob:new Blob(ch,{type:mime.split(";")[0]||"video/webm"}),ext:/mp4/.test(mime)?"mp4":"webm"}}
+function mkVid(f){return new Promise(function(ok,no){var v=document.createElement("video");v.preload="auto";v.playsInline=true;v.onloadedmetadata=function(){ok(v)};v.onerror=function(){no(new Error("Không đọc được video "+f.name))};v.src=URL.createObjectURL(f)})}
+
+/* 5. CẮT VIDEO */
+var vF;
+$("#vi").onchange=function(){vF=this.files[0];if(!vF)return;var v=$("#vv");v.src=URL.createObjectURL(vF);v.onloadedmetadata=function(){$("#ve").value=v.duration.toFixed(1);$("#vs").value=0}};
+act("vcut",async function(a){var v=$("#vv");if(a==="ss")$("#vs").value=v.currentTime.toFixed(1);if(a==="se")$("#ve").value=v.currentTime.toFixed(1);if(a!=="go")return;
+ if(!vF){say("vm","Hãy chọn video",1);return}var s=+$("#vs").value,e=+$("#ve").value;if(!(e>s)){say("vm","Kết thúc phải lớn hơn bắt đầu",1);return}
+ try{var el=await mkVid(vF),k=Math.min(1,1280/el.videoWidth),w=Math.round(el.videoWidth*k/2)*2,h=Math.round(el.videoHeight*k/2)*2;
+ var r=await render([{kind:"v",el:el,s:s,e:Math.min(e,el.duration)}],{w:w,h:h},function(p){say("vm","Đang cắt… "+p+"% (giữ tab mở)")});dl(r.blob,bn(vF.name)+"-cut."+r.ext);say("vm","Xong ✔ "+(r.blob.size/1048576).toFixed(1)+" MB")}catch(x){say("vm",x.message,1)}});
+
+/* 6. CẮT NHẠC / TÁCH ÂM */
+var aB,aC,aSrc;
+function pcm(b,s,e){var sr=b.sampleRate,x=Math.floor(s*sr),y=Math.floor(e*sr),n=Math.min(2,b.numberOfChannels),ch=[];for(var k=0;k<n;k++){var f=b.getChannelData(k).subarray(x,y),o=new Int16Array(f.length);for(var i=0;i<f.length;i++){var z=Math.max(-1,Math.min(1,f[i]));o[i]=z<0?z*32768:z*32767}ch.push(o)}return{ch:ch,sr:sr}}
+function wav(p){var n=p.ch.length,l=p.ch[0].length,b=new ArrayBuffer(44+l*n*2),v=new DataView(b),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,"RIFF");v.setUint32(4,36+l*n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,n,true);v.setUint32(24,p.sr,true);v.setUint32(28,p.sr*n*2,true);v.setUint16(32,n*2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,l*n*2,true);var o=44;for(var i=0;i<l;i++)for(var k=0;k<n;k++){v.setInt16(o,p.ch[k][i],true);o+=2}return new Blob([b],{type:"audio/wav"})}
+function mp3(p,kb){return new Promise(function(res,rej){function enc(){var E=new lamejs.Mp3Encoder(p.ch.length,p.sr,kb),out=[],l=p.ch[0].length;for(var i=0;i<l;i+=1152){var a=p.ch[0].subarray(i,i+1152),b=p.ch[1]?p.ch[1].subarray(i,i+1152):null,d=b?E.encodeBuffer(a,b):E.encodeBuffer(a);if(d.length)out.push(d)}var f=E.flush();if(f.length)out.push(f);res(new Blob(out,{type:"audio/mpeg"}))}
+ if(window.lamejs)return enc();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js";s.onload=enc;s.onerror=function(){rej(new Error("Không tải được bộ mã hóa MP3, hãy chọn WAV"))};document.head.appendChild(s)})}
+$("#ai").onchange=async function(){var f=this.files[0];if(!f)return;try{say("am","Đang đọc âm thanh…");aC=aC||new (window.AudioContext||window.webkitAudioContext)();aB=await aC.decodeAudioData(await f.arrayBuffer());aB.nm=f.name;$("#as").value=0;$("#ae").value=aB.duration.toFixed(1);say("am","Đã đọc: "+aB.duration.toFixed(1)+" giây")}catch(x){aB=null;say("am","Không giải mã được file này",1)}};
+act("acut",async function(a){if(a==="st"){if(aSrc)try{aSrc.stop()}catch(e){}return}if(!aB){say("am","Hãy chọn file trước",1);return}var s=+$("#as").value,e=Math.min(+$("#ae").value,aB.duration);if(!(e>s)){say("am","Kết thúc phải lớn hơn bắt đầu",1);return}
+ if(a==="pv"){if(aSrc)try{aSrc.stop()}catch(x){}await aC.resume();aSrc=aC.createBufferSource();aSrc.buffer=aB;aSrc.connect(aC.destination);aSrc.start(0,s,e-s);return}
+ if(a==="go"){try{say("am","Đang xuất…");var p=pcm(aB,s,e),f=$("#af").value,b=f==="wav"?wav(p):await mp3(p,+$("#a_k").value);dl(b,bn(aB.nm)+"-cut."+f);say("am","Xong ✔ "+(b.size/1048576).toFixed(1)+" MB")}catch(x){say("am",x.message,1)}}});
+
+/* 7. GHÉP VIDEO */
+var M=[];
+function mList(){$("#ml").innerHTML=M.map(function(m,i){return'<div class="mi"><b>'+(i+1)+". "+m.f.name.replace(/</g,"&lt;")+'</b><span><button class="cp" data-a="u" data-i="'+i+'">↑</button> <button class="cp" data-a="d" data-i="'+i+'">↓</button> <button class="cp" data-a="x" data-i="'+i+'">✕</button></span>'+(m.kind==="v"?'<span>Từ <input type="number" step="0.1" min="0" data-f="s" data-i="'+i+'" value="'+m.s+'"> đến <input type="number" step="0.1" min="0" data-f="e" data-i="'+i+'" value="'+m.e+'"> giây</span>':'<span>Ảnh hiển thị <input type="number" step="0.5" min="0.5" data-f="e" data-i="'+i+'" value="'+m.e+'"> giây</span>')+"<span></span></div>"}).join("")}
+$("#mi").onchange=async function(){var fs=[].slice.call(this.files);say("mm","Đang đọc file…");for(var i=0;i<fs.length;i++){var f=fs[i];try{if(/^video/.test(f.type)){var v=await mkVid(f);M.push({f:f,kind:"v",el:v,s:0,e:+v.duration.toFixed(1)})}else if(/^image/.test(f.type)){var im=await loadImg(f);M.push({f:f,kind:"i",el:im,s:0,e:3})}}catch(x){say("mm",x.message,1)}}this.value="";mList();say("mm","Đã có "+M.length+" clip")};
+$("#ml").addEventListener("input",function(e){var t=e.target,m=M[t.dataset.i];if(m&&t.dataset.f)m[t.dataset.f]=+t.value});
+$("#ml").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var i=+b.dataset.i,a=b.dataset.a;if(a==="x")M.splice(i,1);if(a==="u"&&i>0)M.splice(i-1,0,M.splice(i,1)[0]);if(a==="d"&&i<M.length-1)M.splice(i+1,0,M.splice(i,1)[0]);mList()});
+act("merge",async function(a){if(a!=="go")return;if(!M.length){say("mm","Hãy thêm ít nhất 1 clip",1);return}
+ for(var i=0;i<M.length;i++){var m=M[i];if(m.kind==="v")m.e=Math.min(m.e,m.el.duration);if(!(m.e>m.s)){say("mm","Clip "+(i+1)+": thời gian không hợp lệ",1);return}}
+ var z=$("#mz").value.split("x"),o={w:+z[0],h:+z[1],tr:$("#mt").value,T:$("#mt").value==="0"?0:$("#m_d").value/10,music:$("#mb").files[0],vol:$("#m_v").value/100};
+ try{var r=await render(M,o,function(p){say("mm","Đang ghép… "+p+"% (giữ tab mở)")});dl(r.blob,"ghep-video."+r.ext);say("mm","Xong ✔ "+(r.blob.size/1048576).toFixed(1)+" MB")}catch(x){say("mm",x.message,1)}});
+
+/* 8. TIKTOK KHÔNG LOGO */
+act("tt",function(a){if(a!=="go")return;var u=$("#tu").value.trim();if(!/tiktok\.com/i.test(u)){say("tm","Hãy dán link TikTok hợp lệ",1);return}say("tm","Đang lấy video…");
+ fetch("https://www.tikwm.com/api/?hd=1&url="+encodeURIComponent(u)).then(function(r){return r.json()}).then(function(j){if(!j.data||!(j.data.play||j.data.hdplay))throw new Error(j.msg||"Không lấy được");var d=j.data,H=function(p){return/^http/.test(p)?p:"https://www.tikwm.com"+p},v=H(d.hdplay||d.play),m=d.music?H(d.music):"",t=(d.title||"tiktok").replace(/[^\w\u00C0-\u1EF9 -]/g,"").slice(0,50).trim()||"tiktok";
+  $("#to").innerHTML='<video controls playsinline src="'+v+'" style="max-width:100%;max-height:360px;border-radius:10px"></video><div class="tr" style="margin-top:8px"><button class="btn" data-u="'+v+'" data-n="'+t+'.mp4">⬇ Tải video (không logo)</button>'+(m?'<button class="btn ghost" data-u="'+m+'" data-n="'+t+'.mp3">🎵 Tải nhạc nền</button>':"")+"</div>";say("tm",d.title||"Đã lấy được video")}).catch(function(x){say("tm","Lỗi: "+x.message+". Có thể API đang bận, thử lại sau.",1)})});
+$("#to").addEventListener("click",function(e){var b=e.target.closest("button[data-u]");if(b)getFile(b.dataset.u,b.dataset.n)});
+
+/* 9. TẠO MÃ QR */
+function qrLib(){return new Promise(function(ok,no){if(window.qrcode)return ok();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";s.onload=ok;s.onerror=function(){no(new Error("Không tải được thư viện QR (cần mạng)"))};document.head.appendChild(s)})}
+function qrEsc(s){return s.replace(/([\\;,:"])/g,"\\$1")}
+async function qrMake(){var w=$("#qm").value==="w";$("#qwf").hidden=!w;$("#qtx").hidden=w;var d=w?"WIFI:T:"+$("#qw").value+";S:"+qrEsc($("#qs").value)+";P:"+($("#qw").value==="nopass"?"":qrEsc($("#qp").value))+";;":$("#qt").value;
+ if(w?!$("#qs").value:!d.trim()){say("qg","Nhập nội dung để tạo mã",1);return false}
+ try{await qrLib();qrcode.stringToBytes=function(s){return Array.from(new TextEncoder().encode(s))};var q=qrcode(0,$("#qe").value);q.addData(d);q.make();var n=q.getModuleCount(),m=4,cell=Math.max(1,Math.floor(+$("#qz").value/(n+2*m))),c=$("#qc"),x=c.getContext("2d");c.width=c.height=cell*(n+2*m);x.fillStyle=$("#qb").value;x.fillRect(0,0,c.width,c.height);x.fillStyle=$("#qf").value;
+ for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*cell,(r+m)*cell,cell,cell);say("qg","Đã tạo mã QR ("+c.width+"×"+c.height+" px)");return true}catch(e){say("qg","Nội dung quá dài hoặc lỗi: "+e.message,1);return false}}
+$("#p_qr").addEventListener("input",function(e){if(e.target.id==="qt"||e.target.id==="qs"||e.target.id==="qp")qrMake()});
+$("#p_qr").addEventListener("change",function(){qrMake()});
+act("qr",async function(a){var ok2=await qrMake();if(a==="sv"&&ok2)cvBlob($("#qc"),"image/png").then(function(b){dl(b,"qr-code.png")})});
+
+/* 10. GHI MÀN HÌNH */
+var rMr,rCh;
+act("rec",async function(a){if(a==="go"){try{var s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:$("#ra").checked});rCh=[];rMr=new MediaRecorder(s);rMr.ondataavailable=function(e){if(e.data.size)rCh.push(e.data)};rMr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});dl(new Blob(rCh,{type:"video/webm"}),"ghi-man-hinh.webm");say("rm","Đã lưu ✔")};s.getVideoTracks()[0].onended=function(){if(rMr&&rMr.state!=="inactive")rMr.stop()};rMr.start(1000);say("rm","🔴 Đang ghi…")}catch(x){say("rm","Không thể ghi: "+x.message,1)}}
+ if(a==="st"&&rMr&&rMr.state!=="inactive")rMr.stop()});
 })();
 </script>
 </body>
