@@ -10,6 +10,11 @@
 <title>Nam Hoàng · Góc game</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+function webKeys(){return Object.keys(localStorage).filter(k=>k.startsWith("g_")&&k!="g_ak"&&k!="g_lvcool")}
+function webPut(o){webKeys().forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(k,o[k])}
+try{const G=JSON.parse(localStorage.getItem("qavG")),M=localStorage.getItem("qavWeb");if(M&&(!G||G.uid!==M)){webPut(JSON.parse(localStorage.getItem("qavBak")||"{}"));localStorage.removeItem("qavWeb")}}catch(e){}
+</script>
 <script>try{var _t=localStorage.getItem("g_theme");if(_t)document.documentElement.dataset.theme=_t}catch(e){}</script>
 <style>
 :root{--bg:#0a0816;--panel:#14102a;--line:#2b2250;--text:#efeaff;--mute:#9a92c4;--v:#8b5cff;--p:#ff3d81;--c:#29f0ff;
@@ -1525,7 +1530,7 @@ function shareTo(){var f=function(){window.prompt("Sao chép link:",URL0)};try{n
 /* ---- NĂNG LƯỢNG THEO IP · MAP CỘNG ĐỒNG ---- */
 var CM0=CMAPS.slice(),U=null,EN={n:0,resetAt:0,onl:0,post:0},IPV="",CF={cost:4,daily:10,onlMax:5,postRew:5,postRewMax:2},BY="",ERR="",AK="";try{AK=localStorage.getItem("g_ak")||""}catch(x){}try{BY=localStorage.getItem("g_by")||""}catch(x){}
 var CH=document.createElement("button");CH.className="accchip";CH.type="button";document.body.appendChild(CH);
-function myip(){if(IPV)return Promise.resolve(IPV);
+function myip(){try{var g=JSON.parse(localStorage.getItem("qavG"));if(g&&g.acc)return Promise.resolve(g.acc)}catch(e){}if(IPV)return Promise.resolve(IPV);
  var src=[["https://api.ipify.org?format=json",function(t){return JSON.parse(t).ip}],["https://api64.ipify.org?format=json",function(t){return JSON.parse(t).ip}],["https://www.cloudflare.com/cdn-cgi/trace",function(t){return t.match(/ip=(\S+)/)[1]}]];
  return src.reduce(function(p,x){return p.catch(function(){return fetch(x[0]).then(function(r){return r.text()}).then(function(t){var ip=x[1](t);if(!/^[0-9a-fA-F:.]{3,45}$/.test(ip))throw 0;return IPV=ip})})},Promise.reject())}
 function call(op,d){d=d||{};d.op=op;d.ak=AK;if(!ACC_API)return Promise.resolve({ok:false,err:"Chưa điền ACC_API trong index.html"});
@@ -2334,6 +2339,43 @@ var rMr,rCh;
 act("rec",async function(a){if(a==="go"){try{var s=await navigator.mediaDevices.getDisplayMedia({video:true,audio:$("#ra").checked});rCh=[];rMr=new MediaRecorder(s);rMr.ondataavailable=function(e){if(e.data.size)rCh.push(e.data)};rMr.onstop=function(){s.getTracks().forEach(function(t){t.stop()});dl(new Blob(rCh,{type:"video/webm"}),"ghi-man-hinh.webm");say("rm","Đã lưu ✔")};s.getVideoTracks()[0].onended=function(){if(rMr&&rMr.state!=="inactive")rMr.stop()};rMr.start(1000);say("rm","🔴 Đang ghi…")}catch(x){say("rm","Không thể ghi: "+x.message,1)}}
  if(a==="st"&&rMr&&rMr.state!=="inactive")rMr.stop()});
 })();
+</script>
+<script>
+// ===== Đăng nhập Google cho cả web (dùng chung với game) =====
+(()=>{const ls=localStorage,get=k=>ls.getItem(k),set=(k,v)=>ls.setItem(k,v);
+let G=null;try{G=JSON.parse(get("qavG"))}catch(e){}
+const btn=document.createElement("button");btn.type="button";btn.className="accchip";
+btn.textContent=G?"🚪 Đăng xuất":"🔑 Đăng nhập Google";if(G)btn.title=G.email;document.body.append(btn);
+const place=()=>{const c=document.querySelector(".accchip");btn.style.left=(c&&c!==btn&&!c.hidden?c.getBoundingClientRect().right+8:14)+"px"};
+place();setInterval(place,700);
+const load=f=>new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://www.gstatic.com/firebasejs/10.12.5/"+f;e.onload=ok;e.onerror=no;document.head.append(e)});
+const sdk=(async()=>{await load("firebase-app-compat.js");await load("firebase-auth-compat.js");firebase.initializeApp({apiKey:"AIzaSyCXKU0liHBgcPrt8seTtmDO8jitGwy5aEM",authDomain:"homerestaurent-88859.firebaseapp.com",projectId:"homerestaurent-88859"});const a=firebase.auth();await new Promise(ok=>{const off=a.onAuthStateChanged(()=>{off();ok()})});return a})();
+sdk.catch(()=>{});
+async function api(u,path,method="GET",body){const r=await fetch("https://homerestaurent-88859-default-rtdb.firebaseio.com/quanan/users/"+u.uid+path+".json?auth="+await u.getIdToken(),{method,body:body&&JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()}
+const snap=()=>JSON.stringify(Object.fromEntries(webKeys().sort().map(k=>[k,get(k)])));
+let stop=false,last="",busy=false;
+async function init(u){const c=await api(u,"")||{};
+ // mã riêng của tài khoản, gửi cho máy chủ năng lượng thay cho IP
+ let acc=c.acc;if(!acc){acc="fd"+[...crypto.getRandomValues(new Uint8Array(15))].map(x=>x.toString(16).padStart(2,"0")).join("");acc=acc.match(/.{4}/g).join(":");await api(u,"/acc","PUT",acc)}
+ if(get("qavWeb")!==u.uid){set("qavBak",snap());
+  if(c.web){webPut(JSON.parse(c.web.data));set("qavWebAt",c.web.at)}else set("qavWebAt",0);
+  if(c.data){set("quanAnVui:"+u.uid,c.data);if(c.net)set("quanAnVuiNet:"+u.uid,c.net);set("qavAt:"+u.uid,c.at)}
+  else if(get("quanAnVui")&&!get("quanAnVui:"+u.uid)){set("quanAnVui:"+u.uid,get("quanAnVui"));const n=JSON.parse(get("quanAnVuiNet")||"{}");delete n.rt;delete n.uid;set("quanAnVuiNet:"+u.uid,JSON.stringify(n))}
+  set("qavWeb",u.uid)}
+ set("qavG",JSON.stringify({uid:u.uid,email:u.email,acc}));stop=true;location.reload()}
+async function push(u){if(busy||stop)return;busy=true;try{
+ const at=+await api(u,"/web/at")||0;
+ if(at>+(get("qavWebAt")||0)){const w=await api(u,"/web");webPut(JSON.parse(w.data));set("qavWebAt",w.at);stop=true;location.reload();return}
+ const data=snap();if(data!==last){const now=Date.now();await api(u,"/web","PUT",{data,at:now});set("qavWebAt",now);last=data}
+}finally{busy=false}}
+const signIn=async()=>{const a=await sdk;await init((await a.signInWithPopup(new firebase.auth.GoogleAuthProvider())).user)};
+btn.onclick=async()=>{btn.disabled=true;try{
+ if(!G)await signIn();
+ else{const a=await sdk;if(a.currentUser)await push(a.currentUser).catch(()=>{});await a.signOut();stop=true;ls.removeItem("qavG");location.reload()}
+}catch(e){alert("Không đăng nhập được ("+(e.code||e.message)+")")}btn.disabled=false};
+if(G)sdk.then(async a=>{const u=a.currentUser;if(!u||u.uid!==G.uid){btn.textContent="🔑 Đăng nhập lại";btn.onclick=()=>signIn().catch(()=>{});return}
+ if(!G.acc||get("qavWeb")!==u.uid)return init(u);
+ const run=()=>push(u).catch(()=>{});run();setInterval(run,10000);document.addEventListener("visibilitychange",()=>{if(document.hidden)run()})}).catch(()=>{})})();
 </script>
 </body>
 </html>

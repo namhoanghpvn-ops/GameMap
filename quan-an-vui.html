@@ -1297,7 +1297,7 @@ async function push(u){if(busy||window.qavStop)return;busy=true;try{
  const at=+(await cloud(u,"/at"))||0;
  if(at>(+get("qavAt:"+u.uid)||0)){const c=await cloud(u,"");apply(u.uid,c);location.reload();return}
  save();const data=get(KEY),n=get(NET)||"",now=Date.now();
- if(data&&data+n!==last){await cloud(u,"","PUT",{data,net:n,at:now});set("qavAt:"+u.uid,now);last=data+n;note("Đã đồng bộ: "+me.email)}
+ if(data&&data+n!==last){await cloud(u,"","PATCH",{data,net:n,at:now});set("qavAt:"+u.uid,now);last=data+n;note("Đã đồng bộ: "+me.email)}
 }finally{busy=false}}
 if(me){login=async()=>{const u=(await sdk).currentUser;if(!u)throw new Error("login");tok=await u.getIdToken();net.uid=u.uid};
  sdk.then(a=>{const u=a.currentUser;if(!u||u.uid!==me.uid){btn.textContent="🔑 Đăng nhập lại";btn.onclick=()=>signIn().catch(()=>note("Không đăng nhập được"));return note("Phiên đăng nhập đã hết, hãy đăng nhập lại")}
