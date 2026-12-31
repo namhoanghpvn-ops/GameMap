@@ -2384,9 +2384,11 @@ if(G)sdk.then(async a=>{const u=a.currentUser;if(!u||u.uid!==G.uid){btn.textCont
 // ===== Chưa đăng nhập Google thì không tải được =====
 (()=>{if(localStorage.getItem("qavG"))return;
 const HOST=/mediafire\.com|mega\.(nz|co)|drive\.google\.com|dropbox\.com|\/releases\/download\/|\.(zip|rar|7z|exe|mpr|mix|apk)(\?|#|$)/i,
-BTN=".dlb,.mget,.mcl,.cdl,.cp[data-i]:not([data-a]),[data-gate]",LOCK="🔒 Chưa đăng nhập";
-const isDl=a=>/^https?:/i.test(a.href)&&(HOST.test(a.href)||/Tải (map|mod|game|file)|Mở link tải/i.test(a.textContent));
-function lock(){document.querySelectorAll("a[href]").forEach(a=>{if(!isDl(a))return;a.dataset.gate="1";a.removeAttribute("href");a.style.cursor="pointer";if(/Tải|⬇/.test(a.textContent)&&a.textContent.length<40)a.textContent=LOCK});
+BTN=".dlb,.mget,.mcl,.cdl,.cp[data-i]:not([data-a]),[data-vplay],[data-gate]",
+// các mục có link: link trong game, link mod, hướng dẫn, video
+SEC=".link-item a,.srv-r a,a.gdb,a.dlb,.va a",LOCK="🔒 Chưa đăng nhập";
+const isDl=a=>/^https?:/i.test(a.href)&&(a.matches(SEC)||HOST.test(a.href)||/Tải (map|mod|game|file)|Mở link tải/i.test(a.textContent));
+function lock(){document.querySelectorAll("a[href]").forEach(a=>{if(!isDl(a))return;a.dataset.gate="1";a.removeAttribute("href");a.style.cursor="pointer";if(/Tải|⬇/.test(a.textContent)&&a.textContent.length<40)a.textContent=LOCK;else if(a.textContent.indexOf("🔒")<0)a.textContent="🔒 "+a.textContent.replace("🔗 ","")});
  document.querySelectorAll(".mget,.cdl,.mcl,.cp[data-i]:not([data-a])").forEach(b=>{if(b.textContent!==LOCK)b.textContent=LOCK})}
 function ask(){if(document.getElementById("gask"))return;const d=document.createElement("div");d.id="gask";
  d.style.cssText="position:fixed;inset:0;z-index:100000;background:#000a;display:grid;place-items:center;padding:16px";
