@@ -1310,7 +1310,7 @@ if(me){login=async()=>{const u=(await sdk).currentUser;if(!u)throw new Error("lo
 </script>
 <script>
 // ===== Đổi năng lượng lấy vàng (máy chủ trừ ⚡ và quyết định tỉ lệ) =====
-(()=>{const API="https://script.google.com/macros/s/AKfycbw-OdLb4HvEpG2NLEy-s3vWebnTbOAPzWvbpq-zfDGMHU5rSN47Zt85PUEagbbHgesMhA/exec";
+(()=>{const API="https://script.google.com/macros/s/AKfycbwD-162gROx-LQBI1xR5Cq_49N01t3-17LLxvCE-XnnydYK7RpiLeD7TfZls5U0n5KdCQ/exec";
 const box=document.createElement("div");box.style.cssText="margin:0 6px 6px;padding:8px;border-radius:12px;background:#fff3c4;color:#173b37;font-size:14px";
 box.innerHTML='<b id="exS">⚡ Đang kết nối...</b><div style="display:flex;gap:6px;margin-top:6px"><input id="exN" type="number" min="1" value="1" style="width:70px"><button id="exB" style="flex:1" disabled>Đổi lấy vàng</button></div><small id="exM"></small><details><summary>Bảng tỉ lệ đổi</summary>Thường: 1⚡ = 100 vàng.<br>Đóng góp map (cần đăng nhập Google): hạng 1 = 1000 · hạng 2–3 = 800 · hạng 4–10 = 500.<br>Online tổng từ 10 giờ: +10% · 50 giờ: +25% · 100 giờ: +50%.</details>';
 $("#msg").after(box);
