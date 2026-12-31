@@ -42,6 +42,8 @@ const $=q=>document.querySelector(q),cv=$("canvas");let c=cv.getContext("2d");c.
 let visiting=null;
 let save=()=>{if(visiting||window.qavStop)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const say=t=>$("#msg").textContent=t;
+// xoá sạch: ghi dữ liệu mới rồi tải lại trang; qavAt = bây giờ để bản trên tài khoản bị ghi đè
+function resetAll(){window.qavStop=true;try{localStorage.setItem(KEY,JSON.stringify(fresh()));const u=gUser();if(u)localStorage.setItem("qavAt:"+u.uid,Date.now())}catch(e){}location.reload()}
 function trashGold(n){let v=0;while(n-->0)v+=1+Math.random()*3|0;S.gold+=v;return v}
 let pos=(x,y)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2];
 const count=t=>Object.values(S.cells).filter(o=>o.t==t).length;
@@ -69,8 +71,8 @@ function ui(){
  const up=(k,n,note,base)=>{const lv=S.up[k],p=base*(lv+1);return btn(`⬆️ ${n} ${lv}/5<br><small>${note}. ${lv<5?"Giá "+p:"Tối đa"}</small>`,()=>{S.gold-=p;S.up[k]++},lv>=5||S.gold<p)};
  const paint=(k,n,len)=>btn(`🎨 ${n}<br><small>Đổi mẫu: 150 vàng</small>`,()=>{S.gold-=150;S[k]=(S[k]+1)%len},S.gold<150);
  if(tab=="staff"){const p=S.waiter*400;l=[btn(`🧑‍🍳 Thuê phục vụ<br><small>Đang có ${S.waiter}. Giá ${p}</small>`,()=>{S.gold-=p;S.waiter++},S.gold<p||S.waiter>=15),
-  btn("🔄 Chơi lại",()=>{sel="reset";say("Bấm “Xác nhận xoá” để chơi lại từ đầu")}),
-  ...(sel=="reset"?[btn("Xác nhận xoá",()=>{S=fresh();guests=[];jobs=[];sel=null})]:[])]}
+  btn("🔄 Chơi lại",()=>{sel="reset";say("Xoá sạch vàng, cấp, cả 2 tầng và tạp hóa, không khôi phục được. Bấm “Xác nhận xoá” để tiếp tục")}),
+  ...(sel=="reset"?[btn("Xác nhận xoá",resetAll),btn("Huỷ",()=>{sel=null;say("Đã huỷ")})]:[])]}
  if(tab=="staff")l.unshift(up("stove","Bếp","Nấu nhanh 10%",300),up("table","Bàn ăn","Thu thêm 10%",350),up("ad","Quảng cáo","Đông khách hơn",250),paint("wall","Sơn tường",4),paint("floor","Lát nền",4));
  if(tab=="staff")l.unshift(btn(`👔 ${S.mgr?"Quản lý: "+(S.mgr==1?"đang làm":"đang nghỉ"):"Thuê quản lý"}<br><small>${S.mgr?"Chạm để bật/tắt":"800 vàng, tự nấu và thu món"}</small>`,()=>{if(!S.mgr){S.gold-=800;S.mgr=1}else S.mgr=3-S.mgr},!S.mgr&&S.gold<800,S.mgr==1));
  if(tab=="staff")for(const[k,n,note,base]of[["chef","👨‍🍳 Đầu bếp","nấu nhanh 5%",600],["host","💁 Lễ tân","khách chờ thêm 10s",400],["cashier","🧾 Thu ngân","+4 vàng mỗi khách",700]]){const lv=S.staff[k],p=base*(lv+1);
