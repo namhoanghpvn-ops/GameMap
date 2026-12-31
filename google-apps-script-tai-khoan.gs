@@ -18,7 +18,7 @@ var C={SALT:"doi-chuoi-bi-mat-nay",ADMIN_KEY:"250319", // ĐẶT 1 MẬT KHẨU 
  MYST:2,       // hộp map bí ẩn tốn
  SHOP:{fr1:6,fr2:6,fr3:12,fr4:20,co1:4,co2:4,co3:8,co4:15,ic1:3,ic2:5,ic3:8,ic4:10,ic5:15}, // GIÁ CỬA HÀNG ⚡ (máy chủ tự kiểm tra giá, không tin số web gửi lên)
  TZ:"Asia/Ho_Chi_Minh"};
-var H={Users:["id","prov","name","av","day","n","onlSec","onlG","posts","postRew","lastPing","bonus","codeBad","ciLast","ciStreak","totSec"],
+var H={Users:["id","prov","name","av","day","n","onlSec","onlG","posts","postRew","lastPing","bonus","codeBad","ciLast","ciStreak","totSec","seen","tag","nick"],
  Sessions:["h","uid","exp"],Maps:["id","ts","uid","by","av","t","p","d","s","u","img","st"],Downloads:["ts","uid","mid"],
  Shop:["ts","uid","item","price"],Equip:["uid","by","fr","co","ic","ts"],Boxes:["ts","uid","map"],
  Codes:["code","energy","max","exp","note"],Redeems:["ts","uid","code"],
@@ -148,7 +148,16 @@ function run(d){var op=d.op;if(op==="vlist"||op==="vadd"||op==="vdel")return vid
    var rt=exInfo(u,d.ip).rate;u.n=+u.n-q;res.gold=q*rt;res.used=q}
   else if(op!=="me")return err("Thao tác không hợp lệ");
   if(op==="me"||op==="ping"||op==="exchange")res.ex=exInfo(u,d.ip);
+  if(op==="me"||op==="ping")res.online=online(u,d);
   upd("Users",u);res.user=uv(u,d);res.en=en(u);res.cfg=cfg();return res}
+
+/* ===== AI ĐANG ONLINE (chỉ lưu và trả về bản đã che IP / email) ===== */
+function maskTag(d){if(/^fd[0-9a-f]{2}(:[0-9a-f]{4}){7}$/.test(String(d.ip))){var e=cl(d.em,80).split("@");return e.length===2?"G:"+e[0].slice(0,4)+"***@"+e[1]:"G:Tài khoản Google"}
+  var ip=String(d.ip);return ip.indexOf(":")<0?ip.split(".").slice(0,2).join(".")+".*.*":ip.split(":").slice(0,2).join(":")+":****"}
+function online(me,d){var now=Date.now();me.seen=now;me.tag=maskTag(d);if(d.nm)me.nick=vidTxt(d.nm,40);
+  var list=all("Users").filter(function(r){return r.id!==me.id&&now-(+r.seen||0)<150000});list.unshift(me);
+  var out=list.slice(0,50).map(function(r){return{name:String(r.name||r.nick||""),tag:String(r.tag||"")}});
+  return{total:list.length,list:out}}
 
 /* ===== ĐỔI ⚡ LẤY VÀNG TRONG GAME =====
    Tỉ lệ gốc theo hạng đóng góp map (chỉ tính khi đã đăng nhập Google), nhân thêm ưu đãi theo tổng giờ online. */

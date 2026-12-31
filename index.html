@@ -1533,13 +1533,13 @@ var CH=document.createElement("button");CH.className="accchip";CH.type="button";
 function myip(){try{var g=JSON.parse(localStorage.getItem("qavG"));if(g&&g.acc)return Promise.resolve(g.acc)}catch(e){}if(IPV)return Promise.resolve(IPV);
  var src=[["https://api.ipify.org?format=json",function(t){return JSON.parse(t).ip}],["https://api64.ipify.org?format=json",function(t){return JSON.parse(t).ip}],["https://www.cloudflare.com/cdn-cgi/trace",function(t){return t.match(/ip=(\S+)/)[1]}]];
  return src.reduce(function(p,x){return p.catch(function(){return fetch(x[0]).then(function(r){return r.text()}).then(function(t){var ip=x[1](t);if(!/^[0-9a-fA-F:.]{3,45}$/.test(ip))throw 0;return IPV=ip})})},Promise.reject())}
-function call(op,d){d=d||{};d.op=op;d.ak=AK;if(!ACC_API)return Promise.resolve({ok:false,err:"Chưa điền ACC_API trong index.html"});
+function call(op,d){d=d||{};d.op=op;d.ak=AK;d.nm=BY;try{d.em=(JSON.parse(localStorage.getItem("qavG"))||{}).email}catch(x){}if(!ACC_API)return Promise.resolve({ok:false,err:"Chưa điền ACC_API trong index.html"});
  if(ACC_API===API_URL)return Promise.resolve({ok:false,err:"ACC_API đang trùng API_URL (script cũ). Cần link /exec của script năng lượng mới."});
  return myip().then(function(ip){d.ip=ip;
   return fetch(ACC_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(t){try{return JSON.parse(t)}catch(x){return{ok:false,err:"Máy chủ không trả về JSON: link ACC_API sai, hoặc lúc triển khai chưa chọn «Bất kỳ ai» được truy cập, hoặc chưa cấp quyền cho script."}}},function(){return{ok:false,err:"Không gọi được ACC_API (sai link hoặc mạng/trình chặn quảng cáo chặn script.google.com)."}})},
   function(){return{ok:false,err:"Không lấy được IP của bạn (ipify/cloudflare bị chặn). Tắt trình chặn quảng cáo/VPN rồi thử lại."}})}
 function chip(){CH.hidden=!ACC_API;var nm=(U&&U.name)||BY||"",nh="";if(nm){try{nh=nmH(nm)}catch(x){nh=esc(nm)}}CH.innerHTML=(nm?'<span class="acn">👤 '+nh+"</span>":"")+"<span>⚡ <b>"+EN.n+"</b></span>"+(window.ONLSEC!=null?"<span title=\"Tổng thời gian online\">⏱ "+Math.floor(ONLSEC/3600)+" giờ "+Math.floor(ONLSEC%3600/60)+" phút</span>":"");CH.classList.toggle("has",!!nm);$("accnote").textContent=ACC_API?"Bạn có ⚡"+EN.n+" năng lượng (tự nhận diện theo IP, mỗi ngày nhận ⚡"+CF.daily+"). [bản web v7 · nút Đồng bộ nằm ở «Đăng map mới (Admin)»]":""}
-function setE(j){if(j.ex)window.ONLSEC=j.ex.sec;if(j.user){U=j.user;if(U.name&&!BY){BY=U.name;try{localStorage.setItem("g_by",BY)}catch(x){}}}if(j.en)EN=j.en;if(j.cfg)CF=j.cfg;chip();try{document.dispatchEvent(new Event("accchange"))}catch(x){}}
+function setE(j){if(j.online)window.ONL=j.online;if(j.ex)window.ONLSEC=j.ex.sec;if(j.user){U=j.user;if(U.name&&!BY){BY=U.name;try{localStorage.setItem("g_by",BY)}catch(x){}}}if(j.en)EN=j.en;if(j.cfg)CF=j.cfg;chip();try{document.dispatchEvent(new Event("accchange"))}catch(x){}}
 window.isLiveAdmin=function(){return !!(U&&U.admin)};
 function modal(h){var o=$("amod");if(o)o.remove();o=document.createElement("div");o.id="amod";o.className="amod";o.innerHTML='<div class="abox"><button class="ax" type="button" aria-label="Đóng">✕</button>'+h+'</div>';o.onclick=function(e){if(e.target===o||e.target.classList.contains("ax"))o.remove()};document.body.appendChild(o);return o}
 function left(){var m=Math.max(0,Math.round((EN.resetAt-Date.now())/60000));return Math.floor(m/60)+"g "+m%60+"p"}
@@ -1993,11 +1993,14 @@ $("today").addEventListener("click",function(e){var b=e.target.closest("[data-m]
 var bx=document.createElement("aside");bx.className="bxh"+((+LS("g_bx")===1||(LS("g_bx")===null&&innerWidth>=1500))?"":" min");bx.id="bxh";bx.setAttribute("aria-label","Bảng xếp hạng thành viên");
 bx.innerHTML='<button class="bxt" type="button" id="bxt" aria-expanded="false">🏆 <b>BXH</b></button><div class="bxb" id="bxb"></div>';document.body.appendChild(bx);
 function rows(a,f,em){return a.length?'<ol>'+a.map(function(o,i){return'<li><span class="r">'+(i+1)+'</span><span class="n">'+nh(o.n)+'</span><small>'+f(o)+'</small></li>'}).join("")+'</ol>':'<ol><li class="em">'+em+'</li></ol>'}
+function onlHtml(){var o=window.ONL,h=function(s){return String(s).replace(/[&<>"]/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+ return'<section class="bxc"><h4>🟢 Đang online'+(o?" ("+o.total+")":"")+'</h4><ol>'+(o?o.list.map(function(u){var g=u.tag.indexOf("G:")===0;return'<li style="display:block;overflow-wrap:anywhere"><b>'+h(u.name||"Khách")+'</b><br><small>'+(g?"📧 "+h(u.tag.slice(2)):"🌐 "+h(u.tag))+"</small></li>"}).join(""):'<li class="em">Đang tải...</li>')+"</ol></section>"}
+document.addEventListener("accchange",function(){drawBx()});
 function drawBx(){var A=authors().list,nwm=A.slice().sort(function(a,b){return b.first-a.first}).slice(0,3),top=A.slice().sort(function(a,b){return b.c-a.c||b.dl-a.dl}).slice(0,3),dn=donors().list.slice(0,3);
  $("bxb").innerHTML='<button class="bxs" type="button" id="bxs">⚡🛒 Cửa hàng năng lượng</button>'
   +'<section class="bxc"><h4>🆕 Thành viên mới</h4>'+rows(nwm,function(o){return o.first?new Date(o.first).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"}):""},"Chưa có")+'</section>'
   +'<section class="bxc"><h4>🗺 Đóng góp nhiều map nhất</h4>'+rows(top,function(o){return o.c+" map"},"Chưa có")+'</section>'
-  +'<section class="bxc"><h4>💖 Donate nhiều nhất</h4>'+rows(dn,function(o){var t=tierOf(o.amt);return t?t.ic:""},'Chưa có. <a href="#donate" style="color:var(--c)">Ủng hộ</a>')+'</section>';
+  +'<section class="bxc"><h4>💖 Donate nhiều nhất</h4>'+rows(dn,function(o){var t=tierOf(o.amt);return t?t.ic:""},'Chưa có. <a href="#donate" style="color:var(--c)">Ủng hộ</a>')+'</section>'+onlHtml();
  $("bxs").onclick=openShop;var m=bx.classList.contains("min");$("bxt").setAttribute("aria-expanded",!m)}
 $("bxt").onclick=function(){var m=bx.classList.toggle("min");LS("g_bx",m?"0":"1");this.setAttribute("aria-expanded",!m)};
 /* ---- vinh danh / gói VIP ---- */

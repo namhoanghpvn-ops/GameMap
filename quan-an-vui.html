@@ -1317,7 +1317,7 @@ $("#msg").after(box);
 let n=0,ex=null,ip="",sure=0,busy=false;
 async function myIp(){const u=gUser();if(u&&u.acc)return u.acc;if(ip)return ip;
  try{ip=(await(await fetch("https://api.ipify.org?format=json")).json()).ip}catch(e){ip=(await(await fetch("https://www.cloudflare.com/cdn-cgi/trace")).text()).match(/ip=(\S+)/)[1]}return ip}
-async function call(op,d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...d,op,ip:await myIp()})});const j=await r.json();if(!j.ok)throw new Error(j.err);return j}
+async function call(op,d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...d,op,ip:await myIp(),nm:localStorage.getItem("g_by")||"",em:(gUser()||{}).email})});const j=await r.json();if(!j.ok)throw new Error(j.err);return j}
 function preview(){const q=Math.floor(+$("#exN").value)||0;$("#exB").disabled=busy||!ex||q<1||q>n;sure=0;
  $("#exB").textContent=ex?"Đổi "+q+"⚡ → "+(q*ex.rate).toLocaleString("vi")+" vàng":"Đổi lấy vàng"}
 function show(j){if(j.en)n=j.en.n;if(j.ex)ex=j.ex;if(!ex){$("#exS").textContent="Máy chủ chưa được cập nhật";return}
