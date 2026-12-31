@@ -729,7 +729,7 @@ body.gmscr .bxh{display:flex}
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div>
-<nav class="topnav" id="topnav" aria-label="Menu chính"><div class="tn"><a class="brand" id="brand" href="#top">NAM HOÀNG</a><button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nl">☰</button><ul id="nl"><li class="sli"><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gs" type="search" placeholder="Tìm kiếm… ( / )" autocomplete="off" aria-label="Tìm kiếm nội dung trang"><div class="sres" id="sres" role="listbox"></div></div></li><li><a class="nl" href="#top">Trang chủ</a></li><li><a class="nl" href="#me">Liên hệ</a></li><li><a class="nl" href="#community">Cộng đồng</a></li><li><a class="nl" href="#games">Game</a></li><li><a class="nl" href="#live">Live</a></li><li id="tnav" hidden><a class="nl" href="#tools">🛠 Tools</a></li><li><a class="nl" href="#donate">Hỗ trợ</a></li><li><button class="themebtn" id="theme" type="button" aria-label="Chuyển giao diện sáng hoặc tối" title="Sáng / Tối"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></g></svg></button></li></ul></div></nav>
+<nav class="topnav" id="topnav" aria-label="Menu chính"><div class="tn"><a class="brand" id="brand" href="#top">NAM HOÀNG</a><button class="burger" id="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="nl">☰</button><ul id="nl"><li class="sli"><div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gs" type="search" placeholder="Tìm kiếm… ( / )" autocomplete="off" aria-label="Tìm kiếm nội dung trang"><div class="sres" id="sres" role="listbox"></div></div></li><li><a class="nl" href="#top">Trang chủ</a></li><li><a class="nl" href="#me">Liên hệ</a></li><li><a class="nl" href="#community">Cộng đồng</a></li><li><a class="nl" href="#games">Game</a></li><li><a class="nl" href="#webgame">Giải trí</a></li><li><a class="nl" href="#live">Live</a></li><li id="tnav" hidden><a class="nl" href="#tools">🛠 Tools</a></li><li><a class="nl" href="#donate">Hỗ trợ</a></li><li><button class="themebtn" id="theme" type="button" aria-label="Chuyển giao diện sáng hoặc tối" title="Sáng / Tối"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></g></svg></button></li></ul></div></nav>
 <button class="totop" id="totop" type="button" aria-label="Lên đầu trang">↑</button>
 <!-- ============ BANNER GIỜ + NHẠC ============ -->
 <header class="hero" id="top"><div class="wrap">
@@ -813,7 +813,23 @@ body.gmscr .bxh{display:flex}
     <div id="tpn"></div>
   </section>
   <!-- ============ DONATE ============ -->
-  <section class="sec rv" id="donate" data-n="05">
+  <!-- ============ GAME WEB GIẢI TRÍ ============ -->
+  <section class="sec" id="webgame" data-n="05">
+    <div class="rv"><span class="tag">// Giải trí</span><h2>Game web giải trí</h2><p style="color:var(--mute);margin:0">Chơi ngay trên trình duyệt, không cần tải về.</p></div>
+    <div class="rv" style="margin-top:18px">
+      <p style="margin:0 0 12px"><b>🍜 Quán Ăn Vui</b> · Nấu ăn, mở rộng quán, mời khách, mở tầng 2 và quầy buffet.</p>
+      <button class="btn" id="wgPlay" type="button" aria-expanded="false" aria-controls="wgBox">🎮 Chơi ngay</button>
+      <a class="btn" href="quan-an-vui.html" target="_blank" rel="noopener">⛶ Mở toàn màn hình</a>
+      <div id="wgBox" hidden style="margin-top:14px"></div>
+    </div>
+  </section>
+  <script>
+  (function(){var b=document.getElementById("wgPlay"),box=document.getElementById("wgBox");
+  b.onclick=function(){var on=box.hidden;box.hidden=!on;b.setAttribute("aria-expanded",on);b.textContent=on?"✖ Đóng game":"🎮 Chơi ngay";
+    // tạo khung khi bấm chơi, bỏ khi đóng để game không chạy ngầm
+    box.innerHTML=on?'<iframe src="quan-an-vui.html" title="Quán Ăn Vui" allow="autoplay; fullscreen; clipboard-write" style="width:100%;height:85vh;min-height:520px;border:0;border-radius:16px;display:block"></iframe>':""}})();
+  </script>
+  <section class="sec rv" id="donate" data-n="06">
     <span class="tag">// Hỗ trợ</span>
     <h2>💖 Hỗ trợ tôi</h2>
     <div class="donate-card hud">
