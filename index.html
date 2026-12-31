@@ -2347,7 +2347,7 @@ act("rec",async function(a){if(a==="go"){try{var s=await navigator.mediaDevices.
 // ===== Đăng nhập Google cho cả web (dùng chung với game) =====
 (()=>{const ls=localStorage,get=k=>ls.getItem(k),set=(k,v)=>ls.setItem(k,v);
 let G=null;try{G=JSON.parse(get("qavG"))}catch(e){}
-const btn=document.createElement("button");btn.type="button";btn.className="accchip";
+const btn=document.createElement("button");btn.type="button";btn.className="accchip";btn.id="gbtn";
 btn.textContent=G?"🚪 Đăng xuất":"🔑 Đăng nhập Google";if(G)btn.title=G.email;document.body.append(btn);
 const place=()=>{const c=document.querySelector(".accchip");btn.style.left=(c&&c!==btn&&!c.hidden?c.getBoundingClientRect().right+8:14)+"px"};
 place();setInterval(place,700);
@@ -2379,6 +2379,22 @@ btn.onclick=async()=>{btn.disabled=true;try{
 if(G)sdk.then(async a=>{const u=a.currentUser;if(!u||u.uid!==G.uid){btn.textContent="🔑 Đăng nhập lại";btn.onclick=()=>signIn().catch(()=>{});return}
  if(!G.acc||get("qavWeb")!==u.uid)return init(u);
  const run=()=>push(u).catch(()=>{});run();setInterval(run,10000);document.addEventListener("visibilitychange",()=>{if(document.hidden)run()})}).catch(()=>{})})();
+</script>
+<script>
+// ===== Chưa đăng nhập Google thì không tải được =====
+(()=>{if(localStorage.getItem("qavG"))return;
+const HOST=/mediafire\.com|mega\.(nz|co)|drive\.google\.com|dropbox\.com|\/releases\/download\/|\.(zip|rar|7z|exe|mpr|mix|apk)(\?|#|$)/i,
+BTN=".dlb,.mget,.mcl,.cdl,.cp[data-i]:not([data-a]),[data-gate]",LOCK="🔒 Chưa đăng nhập";
+const isDl=a=>/^https?:/i.test(a.href)&&(HOST.test(a.href)||/Tải (map|mod|game|file)|Mở link tải/i.test(a.textContent));
+function lock(){document.querySelectorAll("a[href]").forEach(a=>{if(!isDl(a))return;a.dataset.gate="1";a.removeAttribute("href");a.style.cursor="pointer";if(/Tải|⬇/.test(a.textContent)&&a.textContent.length<40)a.textContent=LOCK});
+ document.querySelectorAll(".mget,.cdl,.mcl,.cp[data-i]:not([data-a])").forEach(b=>{if(b.textContent!==LOCK)b.textContent=LOCK})}
+function ask(){if(document.getElementById("gask"))return;const d=document.createElement("div");d.id="gask";
+ d.style.cssText="position:fixed;inset:0;z-index:100000;background:#000a;display:grid;place-items:center;padding:16px";
+ d.innerHTML='<div style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;max-width:320px"><h3 style="margin:0 0 8px">🔒 Chưa đăng nhập</h3><p>Đăng nhập tài khoản Google để xem link và tải.</p><button class="btn" id="gyes" type="button">🔑 Đăng nhập Google</button> <button class="btn ghost" id="gno" type="button">Đóng</button></div>';
+ document.body.append(d);d.querySelector("#gno").onclick=()=>d.remove();d.querySelector("#gyes").onclick=()=>{d.remove();document.getElementById("gbtn").click()}}
+const stop=e=>{const t=e.target.closest&&e.target.closest(BTN+",a[href]");if(!t||!(t.matches(BTN)||isDl(t)))return;e.preventDefault();e.stopImmediatePropagation();ask()};
+addEventListener("click",stop,true);addEventListener("auxclick",stop,true);
+new MutationObserver(lock).observe(document.body,{childList:true,subtree:true});lock()})();
 </script>
 </body>
 </html>
