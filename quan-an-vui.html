@@ -43,7 +43,9 @@ let visiting=null;
 let save=()=>{if(visiting||window.qavStop)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const say=t=>$("#msg").textContent=t;
 // xoá sạch: ghi dữ liệu mới rồi tải lại trang; qavAt = bây giờ để bản trên tài khoản bị ghi đè
-function resetAll(){window.qavStop=true;try{localStorage.setItem(KEY,JSON.stringify(fresh()));const u=gUser();if(u)localStorage.setItem("qavAt:"+u.uid,Date.now())}catch(e){}location.reload()}
+// tab game khác đang mở phải tải lại, nếu không sẽ lưu đè dữ liệu cũ
+addEventListener("storage",e=>{if(e.key=="qavReset"){window.qavStop=true;location.reload()}});
+function resetAll(){window.qavStop=true;try{localStorage.setItem("qavReset",Date.now());localStorage.setItem(KEY,JSON.stringify(fresh()));const u=gUser();if(u)localStorage.setItem("qavAt:"+u.uid,Date.now())}catch(e){}location.reload()}
 function trashGold(n){let v=0;while(n-->0)v+=1+Math.random()*3|0;S.gold+=v;return v}
 let pos=(x,y)=>[OX+(x-y)*TW/2,OY+(x+y)*TH/2];
 const count=t=>Object.values(S.cells).filter(o=>o.t==t).length;
@@ -1305,5 +1307,26 @@ if(me){login=async()=>{const u=(await sdk).currentUser;if(!u)throw new Error("lo
  sdk.then(a=>{const u=a.currentUser;if(!u||u.uid!==me.uid){btn.textContent="🔑 Đăng nhập lại";btn.onclick=()=>signIn().catch(()=>note("Không đăng nhập được"));return note("Phiên đăng nhập đã hết, hãy đăng nhập lại")}
   const run=()=>push(u).catch(()=>note("Chưa đồng bộ được, sẽ thử lại"));run();setInterval(run,10000);document.addEventListener("visibilitychange",()=>{if(document.hidden)run()})})}
 })();
+</script>
+<script>
+// ===== Đổi năng lượng lấy vàng (máy chủ trừ ⚡ và quyết định tỉ lệ) =====
+(()=>{const API="https://script.google.com/macros/s/AKfycbw-OdLb4HvEpG2NLEy-s3vWebnTbOAPzWvbpq-zfDGMHU5rSN47Zt85PUEagbbHgesMhA/exec";
+const box=document.createElement("div");box.style.cssText="margin:0 6px 6px;padding:8px;border-radius:12px;background:#fff3c4;color:#173b37;font-size:14px";
+box.innerHTML='<b id="exS">⚡ Đang kết nối...</b><div style="display:flex;gap:6px;margin-top:6px"><input id="exN" type="number" min="1" value="1" style="width:70px"><button id="exB" style="flex:1" disabled>Đổi lấy vàng</button></div><small id="exM"></small><details><summary>Bảng tỉ lệ đổi</summary>Thường: 1⚡ = 100 vàng.<br>Đóng góp map (cần đăng nhập Google): hạng 1 = 1000 · hạng 2–3 = 800 · hạng 4–10 = 500.<br>Online tổng từ 10 giờ: +10% · 50 giờ: +25% · 100 giờ: +50%.</details>';
+$("#msg").after(box);
+let n=0,ex=null,ip="",sure=0,busy=false;
+async function myIp(){const u=gUser();if(u&&u.acc)return u.acc;if(ip)return ip;
+ try{ip=(await(await fetch("https://api.ipify.org?format=json")).json()).ip}catch(e){ip=(await(await fetch("https://www.cloudflare.com/cdn-cgi/trace")).text()).match(/ip=(\S+)/)[1]}return ip}
+async function call(op,d){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...d,op,ip:await myIp()})});const j=await r.json();if(!j.ok)throw new Error(j.err);return j}
+function preview(){const q=Math.floor(+$("#exN").value)||0;$("#exB").disabled=busy||!ex||q<1||q>n;sure=0;
+ $("#exB").textContent=ex?"Đổi "+q+"⚡ → "+(q*ex.rate).toLocaleString("vi")+" vàng":"Đổi lấy vàng"}
+function show(j){if(j.en)n=j.en.n;if(j.ex)ex=j.ex;if(!ex){$("#exS").textContent="Máy chủ chưa được cập nhật";return}
+ $("#exS").textContent="⚡ "+n+" · 1⚡ = "+ex.rate.toLocaleString("vi")+" vàng"+(ex.rank?" · Hạng đóng góp "+ex.rank:"")+(ex.bonus?" · Thưởng online +"+ex.bonus+"%":"")+" · ⏱ "+Math.floor(ex.sec/3600)+" giờ "+Math.floor(ex.sec%3600/60)+" phút";preview()}
+const refresh=op=>call(op).then(show).catch(()=>{$("#exS").textContent="⚡ Không kết nối được máy chủ năng lượng"});
+$("#exN").oninput=preview;
+$("#exB").onclick=async()=>{const q=Math.floor(+$("#exN").value);if(visiting)return $("#exM").textContent="Hãy về quán của bạn trước";
+ if(!sure){sure=1;$("#exB").textContent="Bấm lần nữa để xác nhận";return}
+ busy=true;$("#exB").disabled=true;try{const j=await call("exchange",{n:q});S.gold+=j.gold;save();ui();$("#exM").textContent="Đã đổi "+j.used+"⚡ lấy "+j.gold.toLocaleString("vi")+" vàng";busy=false;show(j)}catch(e){busy=false;$("#exM").textContent=e.message;refresh("me")}};
+refresh("me");setInterval(()=>{if(!document.hidden&&!busy&&!sure)refresh("ping")},60000)})();
 </script>
 </body></html>

@@ -18,7 +18,7 @@ var C={SALT:"doi-chuoi-bi-mat-nay",ADMIN_KEY:"250319", // ĐẶT 1 MẬT KHẨU 
  MYST:2,       // hộp map bí ẩn tốn
  SHOP:{fr1:6,fr2:6,fr3:12,fr4:20,co1:4,co2:4,co3:8,co4:15,ic1:3,ic2:5,ic3:8,ic4:10,ic5:15}, // GIÁ CỬA HÀNG ⚡ (máy chủ tự kiểm tra giá, không tin số web gửi lên)
  TZ:"Asia/Ho_Chi_Minh"};
-var H={Users:["id","prov","name","av","day","n","onlSec","onlG","posts","postRew","lastPing","bonus","codeBad","ciLast","ciStreak"],
+var H={Users:["id","prov","name","av","day","n","onlSec","onlG","posts","postRew","lastPing","bonus","codeBad","ciLast","ciStreak","totSec"],
  Sessions:["h","uid","exp"],Maps:["id","ts","uid","by","av","t","p","d","s","u","img","st"],Downloads:["ts","uid","mid"],
  Shop:["ts","uid","item","price"],Equip:["uid","by","fr","co","ic","ts"],Boxes:["ts","uid","map"],
  Codes:["code","energy","max","exp","note"],Redeems:["ts","uid","code"],
@@ -68,7 +68,7 @@ function pub(u){var dl={},t0=new Date(en({n:0}).resetAt-864e5).getTime(),now=Dat
 function run(d){var op=d.op;if(op==="vlist"||op==="vadd"||op==="vdel")return vidRun(d);var u=who(d.ip,op!=="maps");if(op==="maps")return pub(u);
  if(op==="cos"){var cs={};all("Equip").forEach(function(r){if(r.fr||r.co||r.ic)cs[String(r.by).toLowerCase()]={fr:String(r.fr||""),co:String(r.co||""),ic:String(r.ic||"")}});return{ok:true,cos:cs,own:owned(u.id),box:all("Boxes").filter(function(r){return r.uid===u.id&&r.map}).map(function(r){return String(r.map)}),mp:mcfg(),ms:smaps(isAd(d)),mb:mbOwned(u.id)}}
  roll(u);var res={ok:true},now=Date.now();
- if(op==="ping"){var dt=Math.min(90,Math.max(0,(now-(+u.lastPing||now))/1000));u.lastPing=now;u.onlSec=+u.onlSec+dt;
+ if(op==="ping"){var dt=Math.min(90,Math.max(0,(now-(+u.lastPing||now))/1000));u.lastPing=now;u.onlSec=+u.onlSec+dt;u.totSec=(+u.totSec||0)+dt;
   var t=Math.min(C.ONL_MAX,Math.floor(u.onlSec/C.ONL_EVERY));if(t>+u.onlG){u.n=+u.n+t-u.onlG;u.onlG=t}}
  else if(op==="submit"){var by=cl(d.by,40);if(by.length<2)return err("Nhập tên người đóng góp");var t2=cl(d.t,80),p=+d.p,lk=String(d.u||"").trim(),im=String(d.img||"").trim(),re=/^https?:\/\/\S{4,480}$/;
   if(t2.length<2)return err("Tên map quá ngắn");if(!(p>=2&&p<=8))return err("Số người không hợp lệ");
@@ -144,8 +144,24 @@ function run(d){var op=d.op;if(op==="vlist"||op==="vadd"||op==="vdel")return vid
   var cs=String(u.ciLast)===yd?(+u.ciStreak||0)+1:1,rw=C.CHECKIN[(cs-1)%C.CHECKIN.length];
   u.ciLast=td;u.ciStreak=cs;u.n=+u.n+rw;if(C.CHECKIN_KEEP)u.bonus=(+u.bonus||0)+rw;res.checkin={streak:cs,reward:rw}}
  else if(op==="setname"){var nn=cl(d.name,40);if(nn.length<2)return err("Tên quá ngắn (ít nhất 2 ký tự)");u.name=nn}
- else if(op!=="me")return err("Thao tác không hợp lệ");
- upd("Users",u);res.user=uv(u,d);res.en=en(u);res.cfg=cfg();return res}
+ else if(op==="exchange"){var q=Math.floor(+d.n);if(!(q>=1))return err("Số năng lượng không hợp lệ");if(+u.n<q)return err("Không đủ năng lượng (bạn còn ⚡"+u.n+")");
+   var rt=exInfo(u,d.ip).rate;u.n=+u.n-q;res.gold=q*rt;res.used=q}
+  else if(op!=="me")return err("Thao tác không hợp lệ");
+  if(op==="me"||op==="ping"||op==="exchange")res.ex=exInfo(u,d.ip);
+  upd("Users",u);res.user=uv(u,d);res.en=en(u);res.cfg=cfg();return res}
+
+/* ===== ĐỔI ⚡ LẤY VÀNG TRONG GAME =====
+   Tỉ lệ gốc theo hạng đóng góp map (chỉ tính khi đã đăng nhập Google), nhân thêm ưu đãi theo tổng giờ online. */
+var EX={BASE:100,TOP:[[1,1000],[3,800],[10,500]],  // [đến hạng, vàng cho 1⚡]
+  ONL:[[100,50],[50,25],[10,10]]};                   // [từ số giờ online, % thưởng thêm]
+function exInfo(u,ip){var cnt={},rank=0,base=EX.BASE,bonus=0,sec=+u.totSec||0,i;
+  if(/^fd[0-9a-f]{2}(:[0-9a-f]{4}){7}$/.test(String(ip))){ // mã của tài khoản Google
+    all("Maps").forEach(function(m){if(m.st==="on")cnt[m.uid]=(cnt[m.uid]||0)+1});
+    var mine=cnt[u.id]||0;
+    if(mine){rank=1;Object.keys(cnt).forEach(function(k){if(cnt[k]>mine)rank++});
+      for(i=0;i<EX.TOP.length;i++)if(rank<=EX.TOP[i][0]){base=EX.TOP[i][1];break}}}
+  for(i=0;i<EX.ONL.length;i++)if(sec>=EX.ONL[i][0]*3600){bonus=EX.ONL[i][1];break}
+  return{rate:Math.round(base*(100+bonus)/100),base:base,bonus:bonus,rank:rank,sec:Math.floor(sec)}}
 
 /* CHẠY 1 LẦN trong trình soạn thảo Apps Script (chọn hàm nhapLinkMap → Chạy): nạp link tải của 76 map sinh tồn vào sheet SLinks.
    Sau đó link không còn nằm trong trang web nữa. Muốn đổi link 1 map: sửa trực tiếp ô trong sheet SLinks (cột u). */
