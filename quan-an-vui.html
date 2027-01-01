@@ -23,6 +23,7 @@ main{max-width:1600px;display:flex;gap:12px;align-items:flex-start;justify-conte
 #colL{flex:1 1 0;min-width:0;max-width:max(520px,calc((100vh - 170px)*1.238))}
 #colR{flex:0 0 clamp(340px,32vw,480px);position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:12px;box-sizing:border-box}
 #msg{font-size:17px}}</style><style>button[data-kho],button[data-kho] *:not(span),button[data-dien],button[data-dien] *,#cabslots button,#cabslots button *,#fixpick button,#handfix button{color:#173b37!important;text-shadow:none!important}</style>
+<style>@media (max-width:899px){#flsw{gap:4px!important}#flsw button{padding:4px 7px!important;font-size:11px!important;line-height:1.2!important;min-height:0!important;min-width:0!important;border-radius:8px!important}}</style>
 </head><body><script>addEventListener("error",e=>{if(!e.lineno||document.getElementById("errBox"))return;const d=document.createElement("div");d.id="errBox";d.style.cssText="position:fixed;left:8px;bottom:8px;right:8px;z-index:99;padding:10px;border-radius:10px;background:#c0182b;color:#fff;user-select:text";d.textContent="Lỗi game (chụp dòng này gửi lại): "+e.message+" · dòng "+e.lineno+":"+e.colno;d.onclick=()=>d.remove();document.body.append(d)});</script><main>
 <div id="hud"></div><canvas width="1040" height="840"></canvas><div id="msg"></div><div id="quest"></div><div style="display:flex;padding:0 6px"><button id="music"></button><input id="code" placeholder="Nhập code" autocomplete="off" style="flex:1;min-width:0;margin-left:6px;padding:7px"><button id="redeem" style="margin-left:6px">Nhận</button></div><div id="net" style="margin:6px;padding:8px;border-radius:12px;background:#fff8e6">
 <input id="url" placeholder="Địa chỉ Firebase (https://...)" style="width:96%;padding:7px;margin-bottom:5px"><input id="me" placeholder="Tên quán của bạn" maxlength="20" style="width:96%;padding:7px">
@@ -96,7 +97,7 @@ cv.onclick=e=>{
  const z=zoom(),wx=mx/z+34,wy=(my+OY-88)/z+88-OY,x=Math.round(wx/TW+wy/TH),y=Math.round(wy/TH-wx/TW);if(x<0||y<0||x>=(on?N:N+2)||y>=N)return;
  const k=x+","+y,o=S.cells[k];
  if(sel=="rotate"){const i=[...Array(S.doors).keys()].find(i=>doorAt(i).join()==k);if(i!=null){(S.doorDir=S.doorDir||{})[i]=(doorDir(i)+1)%4;say("Đã xoay cửa "+(i+1));save();return}}
- if(!sel&&o&&o.broken){const p=Math.ceil(ITEMS[o.t][2]*.3);const fl=floor;askFix(e,ITEMS[o.t][1]+" ("+whyOf(o)+")",p,()=>{if(floor!=fl)return;on2(()=>{if(!o.broken||S.gold<p)return;S.gold-=p;delete o.broken;say("Đã sửa, tốn "+p+" vàng");save()});ui()});return}
+ if(!sel&&o&&o.broken){const p=Math.ceil(ITEMS[o.t][2]*.3);const fl=floor;askFix(e,ITEMS[o.t][1]+" ("+whyOf(o)+")",p,()=>{if(floor!=fl)return;on2(()=>{if(!o.broken||S.gold<p)return;S.gold-=p;delete o.broken;say("Đã sửa, tốn "+p+" vàng");save()});ui()},()=>{if(floor!=fl)return;on2(()=>khoPut(k));ui()});return}
  const busy=k=>guests.some(g=>(g.k==k&&g.state!="out")||g.use==k);
  const hit=r=>Math.hypot(r.x-(wx/TW+wy/TH),r.y-(wy/TH-wx/TW))<.45;
  if(!sel&&(S.trash||[]).some(hit)){const n=S.trash.length;S.trash=S.trash.filter(r=>!hit(r));const v=trashGold(n-S.trash.length);say("Đã dọn rác: +"+v+" vàng");save();ui();return}
@@ -1012,7 +1013,7 @@ wrap.style.cssText="position:relative;flex:0 0 100%;min-width:0;align-self:flex-
 sw.style.cssText="position:absolute;right:6px;top:36%;display:flex;flex-direction:column;gap:6px";
 function setFloor(n){if(visiting){if(n==2&&!(S.f2&&S.f2.s))return say("Quán này chưa mở tầng 2");floor=n;sel=null;menu2();ui();return}if(n==2&&!S.f2){if(S.gold<F2P)return say("Cần "+F2P.toLocaleString("vi")+" vàng để mở tầng 2");if(Date.now()-ask2>5000){ask2=Date.now();return say("Bấm “Tầng 2” lần nữa để mở khóa với 500.000 vàng")}S.gold-=F2P;S.f2={}}
  if(S.f2&&!S.f2.s)init2();floor=n;sel=null;moving=null;stove=null;menu2();ui();save()}
-function menu2(){sw.replaceChildren(...[2,1].map(n=>{const b=document.createElement("button");b.textContent="Tầng "+n+(n==2&&!S.f2?" 🔒":"");b.style.cssText="padding:10px 8px;opacity:.93"+(floor==n?";background:#ffd45c":"");b.onclick=()=>setFloor(n);return b}))}
+function menu2(){sw.id="flsw";sw.replaceChildren(...[2,1].map(n=>{const b=document.createElement("button");b.textContent="Tầng "+n+(n==2&&!S.f2?" 🔒":"");b.style.cssText="padding:10px 8px;opacity:.93"+(floor==n?";background:#ffd45c":"");b.onclick=()=>setFloor(n);return b}))}
 const _btn=btn;btn=(label,fn,off,o)=>{const b=_btn(label,fn,off,o);if(on){const h=b.onclick;b.onclick=()=>on2(h)}return b};
 const _uiF=ui;ui=()=>{if(floor==2&&S.f2&&!visiting)on2(()=>{_uiF();for(const b of[...$("#list").children])if(/^(🔄 Chơi lại|🚪|🎨|🖼️|🪟|🧱)/u.test(b.textContent))b.remove()});else if(!on)_uiF()};
 const _click=cv.onclick;cv.onclick=e=>on2(()=>_click(e));
@@ -1430,8 +1431,9 @@ const FPIC=[];function fusePic(i){if(!FPIC[i]){const v=document.createElement("c
 // ===== Kho đồ (quán ăn): cất giữ nguyên trạng thái =====
 let khoKey=null;const khoOf=o=>o.t+"|"+(o.lv||1)+"|"+(o.broken?1:0),kho=()=>S.store||(S.store=[]),
  khoName=o=>ITEMS[o.t][1]+((o.lv||1)>1?" cấp "+o.lv:"")+(o.broken?" (hỏng)":"");
-function khoPut(k){const o=S.cells[k];if(!o||!ITEMS[o.t])return;if(o.fire||o.dish!=null||guests.some(g=>g.k==k||g.use==k))return say("Món này đang được dùng, thử lại sau");
+function khoPut(k){const o=S.cells[k];if(!o||!ITEMS[o.t])return;if(o.fire||(!o.broken&&o.dish!=null)||guests.some(g=>g.state!="out"&&(g.k==k||g.use==k)&&!o.broken))return say("Món này đang được dùng, thử lại sau");
  if(isStove(o.t)&&Object.values(S.cells).filter(q=>isStove(q.t)).length<2)return say("Phải giữ lại ít nhất 1 bếp");
+ if(o.broken){delete o.dish;delete o.done;for(const g of guests)if((g.k==k||g.use==k)&&g.state!="out"&&!g.job)leave(g,"😕")}
  kho().push(o);delete S.cells[k];say("📦 Đã cất "+khoName(o)+" vào kho");save()}
 function khoBtns(){const m={};for(const o of kho())(m[khoOf(o)]||(m[khoOf(o)]=[])).push(o);
  const L=Object.entries(m).map(([key,a])=>{const b=document.createElement("button");b.className="cell";b.dataset.kho=1;const o=a[0],bad=o.broken;b.style.cssText="position:relative;padding:6px 2px"+(sel=="kho"&&khoKey==key?";outline:3px solid #2e7d32":"")+(bad?";background:#ffd9d4":"");
@@ -1767,9 +1769,9 @@ const _clickY=cv.onclick;cv.onclick=e=>{if(!visiting&&!sel&&floor==1){const r=cv
   for(let i=0;i<10;i++){const[a,b]=pos(...yardPos(i));if(Math.abs(X-a)/34+Math.abs(Y-b)/17<=1){popHide();return yardPopup(e,i)}}}
  _clickY(e)};
 // ===== Hỏi trước khi sửa; thiết bị mất điện thì khách không dùng =====
-function askFix(e,name,cost,fn){const b=(t,f,off)=>{const x=document.createElement("button");x.textContent=t;x.disabled=!!off;x.style.cssText="margin:0;min-width:0;padding:8px";x.onclick=()=>{popHide();f()};return x},
+function askFix(e,name,cost,fn,keep){const b=(t,f,off)=>{const x=document.createElement("button");x.textContent=t;x.disabled=!!off;x.style.cssText="margin:0;min-width:0;padding:8px";x.onclick=()=>{popHide();f()};return x},
  head=document.createElement("b");head.style.gridColumn="1/-1";head.textContent="🔧 Sửa "+name+": "+cost+" vàng"+(S.gold<cost?" (không đủ vàng)":"");
- pop4.replaceChildren(head,b("✅ Xác nhận sửa",fn,S.gold<cost),b("✕ Hủy",()=>{}));pop4.style.display="grid";
+ pop4.replaceChildren(head,b("✅ Xác nhận sửa",fn,S.gold<cost), ...(keep?[b("📦 Cất kho để bán",keep)]:[]),b("✕ Hủy",()=>{}));pop4.style.display="grid";
  const px=e?e.clientX:innerWidth/2,py=e?e.clientY:innerHeight/2;pop4.style.left=Math.max(4,Math.min(innerWidth-238,px-115))+"px";pop4.style.top=Math.max(4,Math.min(innerHeight-120,py+14))+"px"}
 const _cabR=cabRepair;cabRepair=()=>setTimeout(_cabR);
 const _manageD=manage;manage=()=>{for(const g of guests){if(g.state=="out")continue;
@@ -2181,7 +2183,7 @@ function stall(){const a=X,b=Y+8,P=(u,v,z)=>iso(a,b,u,v,z),B=(...m)=>block(a,b,.
  poly([P(.84,-.58,64),P(.84,.62,49),P(.84,.62,46),P(.84,-.58,61)],"#8e2a1c");
  // biển tên
  const[tx,ty]=P(0,-.1,76);box(tx-40,ty-10,80,16,"#6b3a22",6);text("🏷️ Quầy đồ cũ",tx,ty+2,10,"#fff")}
-const _d=draw;draw=()=>{_d();if(!visiting)stall()};
+const _d=draw;draw=()=>{_d();if(!visiting&&floor==1)stall()};
 const _c=cv.onclick;cv.onclick=e=>{if(!visiting&&!sel&&floor==1){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*520/r.width,y=(e.clientY-r.top)*420/r.height;
  if(Math.abs(x-X)<60&&y>Y-80&&y<Y+38){popHide();dlg.style.display="flex";tab="cho";render();load();return}}_c(e)};
 })();
