@@ -2399,4 +2399,20 @@ async function kiemTra(){if(cho||!net.url)return;try{await login()}catch(e){retu
  if(!admin&&gUser()&&hoi++<5)try{admin=await api("admin/"+net.uid)===true;if(admin)moNut.style.display="block"}catch(e){}}
 setTimeout(kiemTra,3000);setInterval(()=>{if(!document.hidden)kiemTra()},10000)})();
 </script>
+<script>
+// ===== Bảo trì: chặn người mới vào, nhắc người đang chơi =====
+(()=>{let dangChoi=false,admin=false,hop=null,kieu="";
+function hien(k){if(k===kieu)return;kieu=k;hop?.remove();hop=null;if(!k)return;hop=document.createElement("div");
+ if(k=="chan"){hop.style.cssText="position:fixed;inset:0;z-index:2000;background:#14102a;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px";
+  hop.innerHTML='<div><h2>🛠️ Game Đang Bảo Trì</h2><p>Liên hệ Facebook, Zalo tôi</p><p><a style="color:#7dd3fc" href="https://www.facebook.com/kun.lee.3348/" target="_blank" rel="noopener">Facebook</a> &nbsp; <a style="color:#7dd3fc" href="https://zalo.me/g/rullvp413" target="_blank" rel="noopener">Zalo</a></p></div>'}
+ else{hop.style.cssText="position:fixed;left:8px;right:8px;top:8px;z-index:2000;background:#e0342b;color:#fff;border-radius:12px;padding:12px;text-align:center;font-weight:700;pointer-events:none";
+  hop.textContent="⚠️ Game đang tiến hành cập nhật vui lòng thoát game"}
+ document.body.append(hop)}
+async function kiemTra(){let dong;try{const r=await fetch("https://homerestaurent-88859-default-rtdb.firebaseio.com/quanan/baotri.json",{cache:"no-store"});if(!r.ok)return;dong=await r.json()===true}catch(e){return}
+ if(!dong){dangChoi=true;return hien("")}
+ if(admin)return hien("");
+ hien(dangChoi?"nhac":"chan");
+ if(gUser())try{await login();admin=await api("admin/"+net.uid)===true;if(admin)hien("")}catch(e){}}
+kiemTra();setInterval(kiemTra,8000)})();
+</script>
 </body></html>
