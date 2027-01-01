@@ -22,7 +22,7 @@ var H={Users:["id","prov","name","av","day","n","onlSec","onlG","posts","postRew
  Sessions:["h","uid","exp"],Maps:["id","ts","uid","by","av","t","p","d","s","u","img","st"],Downloads:["ts","uid","mid"],
  Shop:["ts","uid","item","price"],Equip:["uid","by","fr","co","ic","ts"],Boxes:["ts","uid","map"],
  Codes:["code","energy","max","exp","note"],Redeems:["ts","uid","code"],
- SLinks:["key","t","u"],Videos:["id","ts","src","url","t","th","by","uid"],Config:["k","v"],SMaps:["id","ts","t","p","d","s","u","st","img"],MapBuys:["ts","uid","key","title","price"]};
+ SLinks:["key","t","u"],Videos:["id","ts","src","url","t","th","by","uid"],Config:["k","v"],Fixes:["file","ver","url","note"],Keys:["key","note","exp","mid","at"],SMaps:["id","ts","t","p","d","s","u","st","img"],MapBuys:["ts","uid","key","title","price"]};
 var DF=["Dễ","Trung Bình","Khó","Cực Khó","Siêu Cấp"],SZ=["Nhỏ","Vừa","Rộng"];
 function sh(n){var ss=SpreadsheetApp.getActive(),s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.appendRow(H[n])}else if(s.getLastColumn()<H[n].length)s.getRange(1,1,1,H[n].length).setValues([H[n]]);return s}
 function all(n){var v=sh(n).getDataRange().getValues(),h=v.shift();return v.map(function(r,i){var o={_r:i+2};h.forEach(function(k,j){o[k]=r[j]});return o})}
@@ -41,7 +41,7 @@ function en(u){var t=new Date(today().slice(1,5)+"-"+today().slice(5,7)+"-"+toda
 function roll(u){if(u.day!==today()){var cr=Math.min(+u.bonus||0,+u.n||0);u.day=today();u.n=C.DAILY+cr;u.bonus=cr;u.onlSec=0;u.onlG=0;u.posts=0;u.postRew=0;u.codeBad=0}} // cr = ⚡ từ mã quà tặng chưa dùng hết, được giữ sang ngày mới
 function nrm(s){return String(s||"").replace(/\s+/g,"").toUpperCase()}
 function expired(x){if(x===""||x==null)return false;var t=x instanceof Date?x.getTime():Date.parse(String(x));return!isNaN(t)&&Date.now()>t+864e5}
-function khoiTao(){["Shop","Equip","Boxes","Codes","Redeems","Config","SMaps","MapBuys","SLinks","Videos"].forEach(sh);Logger.log("Đã tạo xong các sheet")} // chạy 1 lần trong trình soạn thảo để tạo sẵn sheet Codes
+function khoiTao(){["Shop","Equip","Boxes","Codes","Redeems","Config","SMaps","MapBuys","SLinks","Videos","Keys","Fixes"].forEach(sh);Logger.log("Đã tạo xong các sheet")} // chạy 1 lần trong trình soạn thảo để tạo sẵn sheet Codes
 function isAd(d){return!!C.ADMIN_KEY&&d.ak===C.ADMIN_KEY}
 function uv(u,d){return{id:u.id,admin:isAd(d),name:String(u.name||"")}}
 function who(ip,mk){if(!/^[0-9a-fA-F:.]{3,45}$/.test(String(ip||"")))throw new Error("Không xác định được IP");
@@ -65,7 +65,7 @@ function pub(u){var dl={},t0=new Date(en({n:0}).resetAt-864e5).getTime(),now=Dat
  all("Downloads").forEach(function(r){var o=dl[r.mid]||(dl[r.mid]={a:0,b:0,c:0});o.a++;if(+r.ts>=t0)o.b++;if(+r.ts>=now-6048e5)o.c++;if(u&&r.uid===u.id)got[r.mid]=1});
  return{ok:true,maps:all("Maps").filter(function(m){return m.st==="on"}).reverse().slice(0,500).map(function(m){var o=dl[m.id]||{a:0,b:0,c:0};
   return{id:m.id,ts:new Date(+m.ts).toISOString(),by:m.by,av:m.av,t:m.t,p:+m.p,d:m.d,s:m.s,img:m.img,dl:o.a,dl1:o.b,dl7:o.c,got:!!got[m.id],own:!!u&&m.uid===u.id}})}}
-function run(d){var op=d.op;if(op==="vlist"||op==="vadd"||op==="vdel")return vidRun(d);var u=who(d.ip,op!=="maps");if(op==="maps")return pub(u);
+function run(d){var op=d.op;if(op==="key")return keyRun(d);if(op==="mapfix")return fixRun(d);if(op==="vlist"||op==="vadd"||op==="vdel")return vidRun(d);var u=who(d.ip,op!=="maps");if(op==="maps")return pub(u);
  if(op==="cos"){var cs={};all("Equip").forEach(function(r){if(r.fr||r.co||r.ic)cs[String(r.by).toLowerCase()]={fr:String(r.fr||""),co:String(r.co||""),ic:String(r.ic||"")}});return{ok:true,cos:cs,own:owned(u.id),box:all("Boxes").filter(function(r){return r.uid===u.id&&r.map}).map(function(r){return String(r.map)}),mp:mcfg(),ms:smaps(isAd(d)),mb:mbOwned(u.id)}}
  roll(u);var res={ok:true},now=Date.now();
  if(op==="ping"){var dt=Math.min(90,Math.max(0,(now-(+u.lastPing||now))/1000));u.lastPing=now;u.onlSec=+u.onlSec+dt;u.totSec=(+u.totSec||0)+dt;
@@ -283,3 +283,28 @@ function vidRun(d){var op=d.op;
  if(op==="vdel"){if(!isAd(d))return err("Chỉ Admin mới được xóa video");var id=String(d.id||""),r=all("Videos").filter(function(x){return String(x.id)===id})[0];
   if(!r)return err("Không tìm thấy video");sh("Videos").deleteRow(r._r);return{ok:true}}
  return err("Lệnh không hỗ trợ")}
+
+/* ===== BẢN SỬA LỖI MAP (chỉ máy có Key Pro còn hạn) =====
+   Sheet "Fixes": file = đúng tên file trong thư mục game · ver = số bản (1, 2, 3…, tăng khi sửa tiếp) · url = link tải · note = đã sửa gì */
+function fixRun(d){var k=keyRun(d);if(!k.ok)return k;
+ return{ok:true,fixes:all("Fixes").filter(function(r){return r.file&&/^https?:\/\//.test(String(r.url))}).map(function(r){return{file:String(r.file),ver:String(r.ver),url:String(r.url),note:String(r.note||"")}})}}
+
+/* ===== KEY BẢN PRO CHO PHẦN MỀM =====
+   Sheet "Keys": key = mã Key · note = ghi chú người mua · exp = ngày dùng cuối (tự ghi khi kích hoạt, đủ 30 ngày; sửa ô này để gia hạn)
+   mid, at = tự ghi khi kích hoạt. Mỗi Key dùng cho 1 máy; muốn đổi máy thì xóa ô mid. */
+var KEY_DAYS=30; // số ngày dùng của mỗi Key
+function keyRun(d){var k=nrm(d.key),mid=String(d.mid||"");
+ function no(m){return{ok:false,lic:false,err:m}}
+ if(k.length<8||!/^[0-9a-f]{24}$/.test(mid))return no("Key không hợp lệ");
+ var r=all("Keys").filter(function(x){return nrm(x.key)===k})[0];
+ if(!r)return no("Key không tồn tại");
+ if(expired(r.exp))return no("Key đã hết hạn");
+ if(r.mid&&String(r.mid)!==mid)return no("Key này đã dùng cho máy khác");
+ var save=!r.mid||r.exp===""; // hạn tính từ lần kích hoạt đầu, đổi máy không được cộng thêm
+ if(!r.mid){r.mid=mid;if(!r.at)r.at=new Date()}
+ if(r.exp===""){r.exp=new Date((+new Date(r.at)||Date.now())+(KEY_DAYS-1)*864e5)}
+ if(expired(r.exp))return no("Key đã hết hạn");
+ if(save)upd("Keys",r);
+ return{ok:true,lic:true,until:+new Date(r.exp)+864e5}}
+// Chọn hàm taoKey → Chạy: tạo thêm 5 Key mới trong sheet "Keys"
+function taoKey(){for(var i=0;i<5;i++){var x=Utilities.getUuid().replace(/-/g,"").toUpperCase();put("Keys",{key:"NH-"+x.slice(0,4)+"-"+x.slice(4,8)+"-"+x.slice(8,12)})}}
