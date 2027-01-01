@@ -2403,8 +2403,8 @@ new MutationObserver(lock).observe(document.body,{childList:true,subtree:true});
 (()=>{const DB="https://homerestaurent-88859-default-rtdb.firebaseio.com/quanan/",play=document.getElementById("wgPlay"),full=document.querySelector('a.btn[href="quan-an-vui.html"]');
 if(!play||!full)return;
 let dong=false,admin=false;
-const nut=document.createElement("button");nut.type="button";nut.className="btn";nut.hidden=true;nut.style.marginLeft="8px";full.after(nut);
-const ve=()=>{nut.textContent=dong?"🔓 Mở lại game":"🔒 Đóng game bảo trì";nut.hidden=!admin};
+const nut=document.createElement("button");nut.type="button";nut.className="btn";nut.style.display="none";nut.style.marginLeft="8px";full.after(nut);
+const ve=()=>{nut.textContent=dong?"🔓 Mở lại game":"🔒 Đóng game bảo trì";nut.style.display=admin?"":"none"};
 const doc=async()=>{try{const r=await fetch(DB+"baotri.json",{cache:"no-store"});if(r.ok)dong=await r.json()===true}catch(e){}ve()};
 const user=()=>window.firebase&&firebase.apps.length?firebase.auth().currentUser:null;
 async function quyen(){const u=user();if(!u){admin=false;return ve()}try{const r=await fetch(DB+"admin/"+u.uid+".json?auth="+await u.getIdToken());admin=r.ok&&await r.json()===true}catch(e){}ve()}
