@@ -2360,4 +2360,43 @@ setInterval(()=>{if(!document.hidden&&navigator.onLine){if(++VQ.s>=600){VQ.s=0;V
 vqShow();ui();
 })();
 </script>
+<script>
+// ===== Quản lý người chơi (chỉ tài khoản có trong quanan/admin) =====
+(()=>{let admin=false,cho=false,hoi=0;
+const tao=(tag,t,css)=>{const e=document.createElement(tag);if(t!=null)e.textContent=t;if(css)e.style.cssText=css;return e};
+const nen="position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:14px;";
+const hop="background:#fff3d6;color:#173b37;border-radius:16px;padding:16px;width:min(380px,100%);max-height:85vh;overflow:auto;text-align:center";
+const nutCss="padding:10px 14px;margin:4px;border-radius:10px;border:0;background:#ffd45e;color:#173b37;font-weight:700";
+const nut=(t,fn,them="")=>{const b=tao("button",t,nutCss+";"+them);b.onclick=fn;return b};
+// --- phía người chơi: nhận yêu cầu chơi lại ---
+function thongBao(at){cho=true;window.qavStop=true;
+ const goc=api;api=(p,m,body)=>m&&m!="GET"&&/^shops\//.test(p)&&m!="DELETE"?Promise.resolve(null):goc(p,m,body);
+ const m=tao("div",null,nen+"z-index:1000"),b=tao("div",null,hop);
+ const ok=nut("🔄 Chơi lại",async()=>{ok.disabled=true;try{
+   await api("shops/"+net.uid,"DELETE");await api("gifts/"+net.uid,"DELETE");
+   if(gUser())await api("users/"+net.uid,"PATCH",{data:null,net:null,at:null});
+   localStorage.setItem(KEY,JSON.stringify({...fresh(),rs:at}));localStorage.removeItem(KEY+":bk");
+   localStorage.removeItem("quanAnVuiVongQuay"+gSuffix());
+   if(gUser())localStorage.setItem("qavAt:"+gUser().uid,Date.now());
+   location.reload()}catch(e){ok.disabled=false;loi.textContent="Chưa xoá được ("+e.message+"), thử lại nhé"}});
+ const loi=tao("p","");
+ b.append(tao("h3","📢 Thông báo từ quản trị"),tao("p","Quản trị yêu cầu bạn chơi lại từ đầu. Dữ liệu quán hiện tại sẽ bị xoá."),ok,loi);m.append(b);document.body.append(m)}
+// --- phía admin ---
+const dlg=tao("div",null,nen+"z-index:900;display:none");document.body.append(dlg);
+const guiReset=async id=>{await api("reset/"+id,"PUT",{at:Date.now()});await api("shops/"+id,"DELETE");await api("gifts/"+id,"DELETE");
+ await api("users/"+id,"PATCH",{data:null,net:null,at:null})};
+async function mo(){dlg.style.display="flex";const b=tao("div",null,hop),tt=tao("p","Đang tải...");b.append(tao("h3","🛠️ Quản lý người chơi"),tt,nut("Đóng",()=>dlg.style.display="none"));dlg.replaceChildren(b);
+ try{const ds=Object.entries(await api("shops")||{}).filter(([id])=>id!=net.uid).sort((x,y)=>(y[1].lv||0)-(x[1].lv||0));
+  tt.textContent=ds.length?"Bấm tên để yêu cầu người đó chơi lại":"Không còn người chơi nào";
+  const chay=async(list,hoiGi)=>{if(!confirm(hoiGi))return;tt.textContent="Đang xử lý...";try{for(const[id]of list)await guiReset(id);await mo()}catch(e){tt.textContent="Lỗi "+e.message+": kiểm tra lại Rules của Firebase"}};
+  for(const p of ds){const ten=(p[1].name||"Không tên")+" · cấp "+(p[1].lv||1)+" · #"+p[0].slice(0,4);
+   b.append(nut(ten,()=>chay([p],"Yêu cầu "+ten+" chơi lại và XOÁ dữ liệu? Không khôi phục được."),"display:block;width:100%;margin:4px 0"))}
+  if(ds.length)b.append(nut("🗑️ Xoá tất cả người chơi",()=>chay(ds,"XOÁ dữ liệu của "+ds.length+" người chơi? Không khôi phục được."),"background:#e0342b;color:#fff"))
+ }catch(e){tt.textContent="Không tải được danh sách ("+e.message+")"}}
+const moNut=nut("🛠️ Quản lý",mo,"position:fixed;left:6px;bottom:6px;z-index:80;display:none");document.body.append(moNut);
+async function kiemTra(){if(cho||!net.url)return;try{await login()}catch(e){return}if(!net.uid)return;
+ try{const r=await api("reset/"+net.uid);if(r&&r.at>(S.rs||0))return thongBao(r.at)}catch(e){}
+ if(!admin&&gUser()&&hoi++<5)try{admin=await api("admin/"+net.uid)===true;if(admin)moNut.style.display="block"}catch(e){}}
+setTimeout(kiemTra,3000);setInterval(()=>{if(!document.hidden)kiemTra()},10000)})();
+</script>
 </body></html>
