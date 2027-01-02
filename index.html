@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi" translate="no">
 <head>
 <meta charset="utf-8">
@@ -869,6 +869,7 @@ var MAP_DIR="anh-map/", MAP_EXT=".jpg";
    GIÁ MỞ KHÓA ⚡ (mọi map sinh tồn đều phải mua bằng năng lượng): tự tính theo độ khó d
    Dễ 2 · Trung Bình 4 · Khó 6 · Cực Khó 8 · Siêu Cấp 10. Admin đăng nhập rồi sửa giá ngay trên web
    (mục «Đăng map mới (Admin)» sửa theo độ khó, nút «✎ Giá» trên từng map sửa riêng). */
+/* Lọc trong app: thêm g:"RA2" hoặc g:"Yuri" vào từng map */
 var MAPS=[
   {t:"Up Side Down Temp",p:8,d:"Dễ",s:"Vừa"},
   {t:"Up Side Down Super V1.2",p:8,d:"Trung Bình",s:"Rộng"},
@@ -970,7 +971,11 @@ var LIVES=[
 ];
 /* ---- NĂNG LƯỢNG THEO IP (xem google-apps-script-tai-khoan.gs) ----
    ACC_API = link Web App của script năng lượng (khác API_URL). Trống = tắt. Không cần đăng nhập. */
-var APP_MIN="2.0";
+var APP_MIN="2.1";
+var APP_SHA256="7164067a99436a3fe3d4d1706a321edfc41db1df06b50f7904ae2192f278ae70";
+var APP_NEW="2.1";
+var APP_NEWS="Bản 2.1: tìm map, ảnh xem trước, chat LAN, sao lưu save, cài MOD.";
+var APP_ROOMS=""; /* Tên=NetworkID;Tên 2=NetworkID2 */
 var APP_URL="https://drive.google.com/file/d/1-Qc3nrA6N310f0cCvOSoyGqp-2YvLbT-/view?usp=drive_link";
 var ACC_API="https://script.google.com/macros/s/AKfycbyOT6HirJU7LHpmwuOS-RbmqKH7e_iHrQ33X2Kk6euc_OunJ7LUjGaAXW1vG8S9ellScg/exec";
 /* ---- MAP CỘNG ĐỒNG: khách gửi qua Messenger, bạn kiểm duyệt xong thì thêm 1 dòng vào đây (giống MAPS), by = tên người tạo.
